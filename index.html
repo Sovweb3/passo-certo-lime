@@ -22,14 +22,14 @@ document.documentElement.setAttribute('data-theme','dark');
 :root{
   color-scheme:light;
   --bg:#ffffff; --bg-image:none;
-  --ink:#171717; --muted:#737373; --faint:#8a8a8a;
-  --line:#e7e7e7; --circle:#f3f3f3; --green:#00994d; --green-soft:#e8f7ee;
-  --icon:#222222; --empty:#c9cdd2; --on-green:#ffffff;
+  --ink:#171717; --muted:#595959; --faint:#595959;
+  --line:#dedede; --circle:#f3f3f3; --green:#00703c; --green-soft:#e8f7ee; --bar-icon:#2ee06f;
+  --icon:#222222; --empty:#666666; --on-green:#ffffff;
   --sheet-bg:#ffffff; --handle:#dddddd; --overlay:rgba(0,0,0,.35);
   --btn-bg:#111111; --btn-text:#ffffff;
   --danger-bg:#fdecec; --danger-text:#b42318;
   --toast-bg:#111111; --toast-text:#ffffff;
-  --check-border:#cfcfcf;
+  --check-border:#767676;
   --icon-bg:#f3f3f3; --icon-fg:#222222;
   --icon-active-bg:#111111; --icon-active-fg:#ffffff;
   --bar-bg:#f3f3f3; --bar-active:#111111; --bar-active-text:#ffffff;
@@ -39,15 +39,15 @@ document.documentElement.setAttribute('data-theme','dark');
   color-scheme:dark;
   --bg:#050807;
   --bg-image:linear-gradient(180deg,#0a2115 0%,#050807 42%,#03140b 100%);
-  --ink:#f5f7f5; --muted:#aeb8b0; --faint:#8d9990;
+  --ink:#f5f7f5; --muted:#b7c2b9; --faint:#a7b3aa;
   --line:rgba(255,255,255,.13); --circle:rgba(255,255,255,.08);
-  --green:#35d07f; --green-soft:rgba(53,208,127,.16);
-  --icon:#f5f7f5; --empty:#5f6b62; --on-green:#04140a;
+  --green:#35d07f; --green-soft:rgba(53,208,127,.16); --bar-icon:#35d07f;
+  --icon:#f5f7f5; --empty:#9fb0a3; --on-green:#04140a;
   --sheet-bg:#101613; --handle:#334139; --overlay:rgba(0,0,0,.68);
   --btn-bg:#f5f7f5; --btn-text:#111111;
   --danger-bg:rgba(255,80,80,.16); --danger-text:#ff9a92;
   --toast-bg:#f5f7f5; --toast-text:#111111;
-  --check-border:rgba(255,255,255,.35);
+  --check-border:rgba(255,255,255,.55);
   --icon-bg:rgba(255,255,255,.08); --icon-fg:#f5f7f5;
   --icon-active-bg:#f5f7f5; --icon-active-fg:#111111;
   --bar-bg:rgba(255,255,255,.09); --bar-active:#050505; --bar-active-text:#ffffff;
@@ -61,8 +61,9 @@ svg{pointer-events:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 20px;white-space:nowrap}
 .brand{font-size:14px;white-space:nowrap;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
 .brand span{color:var(--green)}
-.rate{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;font-weight:600;color:var(--ink);padding:0}
-.rate small{color:var(--muted);font-weight:500}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;font-weight:700;color:var(--ink);padding:0;text-align:right}
+.rate-txt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.rate small{font-size:13px;color:var(--muted);font-weight:600}
 .circle{width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--icon-bg);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--icon-fg);transition:background-color .25s ease,color .25s ease}
 .circle svg{width:17px;height:17px}
 .circle:active,button:active>.circle{background:var(--icon-active-bg);color:var(--icon-active-fg)}
@@ -75,7 +76,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .amount .cur{font-size:20px;font-weight:700;color:var(--muted)}
 .amount input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:42px;font-weight:800;letter-spacing:-.04em;color:var(--ink);background:transparent;padding:0;min-height:52px}
 .amount input::placeholder{color:var(--empty)}
-.swap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted);padding:0}
+.swap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;white-space:nowrap;min-width:76px;font-weight:600;color:var(--muted);padding:0}
 .swap .circle{width:48px;height:48px;border-radius:50%}
 .swap .circle svg{width:19px;height:19px}
 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line)}
@@ -91,14 +92,16 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 [aria-expanded="true"]>.chev,.pick-expand[aria-expanded="true"] .chev{color:var(--ink)}
 [data-adj][aria-expanded="true"] .ic{background:var(--green-soft);color:var(--green)}
 .row:active .ic{background:var(--green-soft);color:var(--green)}
-.result{padding:20px 0 2px}
+.result{padding:18px 0 2px}
 .res-line{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.res-line + .res-line{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.res-line + .res-line{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .res-lab{font-size:13px;font-weight:600;color:var(--muted)}
-.res-val{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:4px;color:var(--empty)}
+.res-main .res-lab{color:var(--ink);font-weight:700}
+.res-val{font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin-top:4px;color:var(--empty)}
+.res-sub .res-val{font-size:22px;margin-top:2px}
 .res-val.filled{color:var(--ink)}
 .res-val.green.filled{color:var(--green)}
-.hint{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:500}
+.hint{font-size:13px;line-height:1.55;color:var(--muted);margin:12px 0 0;font-weight:500}
 .acc{display:grid;grid-template-rows:minmax(0,0fr);transition:grid-template-rows .38s cubic-bezier(.65,0,.25,1)}
 .acc.open{grid-template-rows:minmax(0,1fr)}
 .acc[hidden]{display:none}
@@ -139,7 +142,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .adj h1,.adj-title{margin-bottom:14px}
 .adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
 .adj .row .lab b{font-weight:600}
-.version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
+.version{text-align:center;font-size:13px;color:var(--faint);font-weight:600;padding:22px 0 6px}
 .bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:18px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
 .bar{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:430px;margin:0 auto;background:var(--bar-bg);border-radius:999px;padding:5px}
 .bar::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bar-active);transition:transform .32s cubic-bezier(.65,0,.25,1)}
@@ -147,7 +150,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .bar button{position:relative;z-index:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:transparent;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;transition:color .25s ease}
 .bar button svg{width:22px;height:22px;transition:color .25s ease}
 .bar button.active{color:var(--bar-active-text)}
-.bar button.active svg{color:var(--green)}
+.bar button.active svg{color:var(--bar-icon)}
 @media (prefers-reduced-motion:reduce){.bar::before{transition:none}}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -166,13 +169,14 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .pick .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
 .check{width:27px;height:27px;border-radius:50%;background:transparent;border:1.5px solid var(--check-border);color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .check svg{width:14px;height:14px}
-.pick.sel .check{background:var(--green);border-color:var(--green);color:#ffffff}
+.pick.sel .check{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .field{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
 .field .lab{flex:1;min-width:0}
 .field .lab b{display:block;font-size:15px;font-weight:700}
-.field .lab small{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:500}
+.field .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
 .field input{width:88px;min-height:44px;border:0;outline:0;background:var(--icon-bg);border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-align:center;padding:10px 6px;color:var(--ink)}
 .field input:focus{background:var(--green-soft)}
+.field input::placeholder{color:var(--empty)}
 .field .unit{font-size:13px;font-weight:600;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}
 .chip{background:var(--icon-bg);border-radius:999px;padding:12px 16px;min-height:44px;font-size:14px;font-weight:700;color:var(--icon-fg);transition:background-color .25s ease,color .25s ease}
@@ -186,7 +190,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist{padding:13px 0;border-bottom:1px solid var(--line)}
 .hist:last-of-type{border-bottom:0}
 .hist b{font-size:15px}
-.hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
+.hist small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
@@ -194,7 +198,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 <main class="app">
   <header class="top">
     <div class="brand">Passo Certo <span id="brandTab">Cartões</span></div>
-    <button class="rate" id="rateBtn" aria-label="US$ R$ 5,67, editar cotação"><small>US$</small> <span id="rateVal">R$ 5,67</span>
+    <button class="rate" id="rateBtn" aria-label="Cotação manual: US$ 1 = R$ 5,67. Toque para editar"><span class="rate-txt"><span id="rateVal">R$ 5,67</span><small>US$ · manual</small></span>
       <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
     </button>
   </header>
@@ -205,9 +209,9 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
     <div class="amount">
       <span class="cur" id="cur">US$</span>
       <input id="value" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor em dólar">
-      <button class="swap" id="swap">
+      <button class="swap" id="swap" aria-label="Trocar direção: de US$ para R$">
         <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
-        Trocar
+        <span id="swapLabel">US$ → R$</span>
       </button>
     </div>
 
@@ -226,14 +230,14 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
     </button>
 
     <div class="result">
-      <div class="res-line">
+      <div class="res-line res-main">
         <div>
           <div class="res-lab">Valor na maquininha</div>
           <div class="res-val" id="machineVal">R$ —</div>
         </div>
         <button class="circle" id="copy" aria-label="Copiar valor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       </div>
-      <div class="res-line">
+      <div class="res-line res-sub">
         <div>
           <div class="res-lab">Valor líquido estimado</div>
           <div class="res-val green" id="netVal">R$ —</div>
@@ -259,7 +263,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
           <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
         <button class="row" id="rateRow">
-          <span class="lab"><b>Cotação do dólar</b><small>Toque para editar</small></span>
+          <span class="lab"><b>Cotação do dólar</b><small>Manual · toque para editar</small></span>
           <span class="val" id="rateVal2">R$ 5,67</span>
           <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
@@ -378,7 +382,7 @@ function calc(){
   var v=parse(input.value), c=card(), m=machine();
   var mv=$('machineVal'), nv=$('netVal'), hint=$('hint');
   $('rateVal').textContent='R$ '+fmt(S.rate);
-  $('rateBtn').setAttribute('aria-label','US$ R$ '+fmt(S.rate)+', editar cotação');
+  $('rateBtn').setAttribute('aria-label','Cotação manual: US$ 1 = R$ '+fmt(S.rate)+'. Toque para editar');
   $('rateVal2').textContent='R$ '+fmt(S.rate);
   $('cardName').textContent=c?c.name:'Selecione';
   $('machineName').textContent=m?m.name:'Selecione';
@@ -386,6 +390,8 @@ function calc(){
   $('machineFee').textContent=m?pct(m.fee):'';
   $('folgaVal').textContent='US$ '+fmt(S.folga);
   $('cur').textContent=S.inDollar?'US$':'R$';
+  $('swapLabel').textContent=S.inDollar?'US$ → R$':'R$ → US$';
+  $('swap').setAttribute('aria-label',S.inDollar?'Trocar direção: de US$ para R$':'Trocar direção: de R$ para US$');
   input.setAttribute('aria-label',S.inDollar?'Valor em dólar':'Valor em reais');
   $('question').innerHTML=S.inDollar?'Qual é o saldo<br>em dólar?':'Qual é o valor<br>em reais?';
   last=null;
@@ -428,9 +434,10 @@ function calc(){
         cbUsd:cbUsd,cbBrl:cbUsd*S.rate,card:c.name,machine:m.name,rate:S.rate};
   mv.textContent='R$ '+fmt(digite); nv.textContent='R$ '+fmt(net);
   mv.classList.add('filled'); nv.classList.add('filled');
+  var cbNote=c.cashback?'o cashback fica à parte, fora do líquido.':'este cartão não tem cashback.';
   hint.textContent=S.inDollar
-    ? 'Débito estimado de US$ '+fmt(debito)+' no '+c.name+'.'
-    : 'Você precisa de US$ '+fmt(debito)+' no '+c.name+'.';
+    ? 'Base da conta: US$ '+fmt(v-S.folga)+' (saldo menos a folga de US$ '+fmt(S.folga)+') × cotação manual de R$ '+fmt(S.rate)+', já com spread e IOF do '+c.name+'. O líquido já tira a taxa da '+m.name+' ('+pct(m.fee)+'); '+cbNote
+    : 'Base da conta: R$ '+fmt(digite)+' na maquininha, com spread e IOF do '+c.name+' — você precisa de US$ '+fmt(debito)+' no cartão. O líquido já tira a taxa da '+m.name+' ('+pct(m.fee)+'); '+cbNote
   setDetails(detailRows(last));
 }
 function drows(rows){
@@ -456,7 +463,7 @@ function bindGroup(root,selector){
 function detailRows(r){
   var c=card(), m=machine();
   var conv=[
-    ['Cotação usada','US$ 1 = R$ '+fmt(S.rate)],
+    ['Cotação manual usada','US$ 1 = R$ '+fmt(S.rate)],
     ['Cartão',c?c.name+' · spread '+pct(c.spread):'Selecione'],
     ['IOF',c?pct(c.iof):'—'],
     ['Folga de segurança','US$ '+fmt(S.folga)]
@@ -594,7 +601,7 @@ $('machineRow').addEventListener('click',pickMachine);
 
 function editRate(){
   openSheet('Cotação do dólar',
-    '<p class="sub">Valor de US$ 1 em reais, usado na simulação.</p>'+
+    '<p class="sub">Cotação manual: valor de US$ 1 em reais, usado na simulação. Não atualiza sozinha.</p>'+
     '<div class="field"><span class="lab"><b>US$ 1 =</b></span>'+
     '<input id="rateInput" inputmode="decimal" aria-label="Cotação: US$ 1 em reais" value="'+fmt(S.rate)+'"><span class="unit">R$</span></div>'+
     '<button class="btn green" id="rateSave">Salvar cotação</button>');
@@ -746,8 +753,8 @@ function renderAdjBody(kind){
         '<div class="chips">'+
           '<button class="chip'+(S.inDollar?' sel':'')+'" data-moeda="usd">Dólar (US$)</button>'+
           '<button class="chip'+(!S.inDollar?' sel':'')+'" data-moeda="brl">Real (R$)</button></div>')+
-      subAcc('cfg-rate','Cotação do dólar','R$ '+fmt(S.rate),
-        numField('US$ 1 em reais','Usada na simulação',S.rate,'R$','id="cfgRateInput"'))+
+      subAcc('cfg-rate','Cotação do dólar','R$ '+fmt(S.rate)+' · manual',
+        numField('US$ 1 em reais','Manual · usada na simulação',S.rate,'R$','id="cfgRateInput"'))+
       subAcc('cfg-folga','Folga de segurança','US$ '+fmt(S.folga),
         '<p class="note">Valor em dólar que fica no cartão e não entra na conta.</p>'+
         '<div class="chips">'+folgas.map(function(o){
@@ -758,7 +765,7 @@ function renderAdjBody(kind){
     function syncConfig(){
       $('sum-cfg-appearance').textContent=THEME_LABEL[S.theme];
       $('sum-cfg-currency').textContent=S.inDollar?'Dólar (US$)':'Real (R$)';
-      $('sum-cfg-rate').textContent='R$ '+fmt(S.rate);
+      $('sum-cfg-rate').textContent='R$ '+fmt(S.rate)+' · manual';
       $('sum-cfg-folga').textContent='US$ '+fmt(S.folga);
       body.querySelectorAll('[data-theme-opt]').forEach(function(b){
         b.classList.toggle('sel',b.getAttribute('data-theme-opt')===S.theme);
