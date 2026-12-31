@@ -65,6 +65,9 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .amount .cur{font-size:20px;font-weight:700;color:var(--muted)}
 .amount input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:42px;font-weight:800;letter-spacing:-.04em;color:var(--ink);background:transparent;padding:0;min-height:52px}
 .amount input::placeholder{color:var(--empty)}
+.clear-btn{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
+.clear-btn[hidden]{display:none}
+.clear-btn svg{width:16px;height:16px}
 .field{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .field .ic{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;color:var(--icon-fg);flex:0 0 auto}
 .field .ic svg{width:19px;height:19px}
@@ -76,9 +79,12 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .field input{width:64px;border:0;outline:0;background:transparent;font:inherit;font-size:16px;font-weight:700;text-align:right;padding:10px 0;color:var(--ink);min-height:44px}
 .field input::placeholder{color:var(--empty)}
 .field .unit{font-size:13px;font-weight:600;color:var(--muted)}
+.field .pill.invalid{background:var(--danger-bg);box-shadow:inset 0 0 0 1.5px var(--danger-text)}
+.field-error{font-size:13px;font-weight:600;color:var(--danger-text);line-height:1.45;margin:0;padding:10px 0 2px}
+.field-error[hidden]{display:none}
 .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 0 2px}
 .quick .chip{width:100%;padding:10px 4px;min-height:44px;font-size:13px;text-align:center;white-space:nowrap}
-.result{padding:14px 0 2px}
+.result{padding:10px 0 2px}
 .res-line{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .res-line + .res-line{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .res-lab{font-size:13px;font-weight:600;color:var(--muted)}
@@ -86,7 +92,8 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .res-val.filled{color:var(--ink)}
 .res-val.green.filled{color:var(--green)}
 .res-sub{font-size:13px;font-weight:600;color:var(--muted);text-align:right;margin-top:2px}
-.hint{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:500;line-height:1.5}
+.formula{font-size:13px;color:var(--muted);margin:8px 0 0;font-weight:600;line-height:1.5}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0;font-weight:500;line-height:1.5}
 .btn{display:block;width:100%;background:var(--btn-bg);color:var(--btn-text);border-radius:999px;padding:15px;font-size:15px;font-weight:700;margin-top:16px;min-height:52px;scroll-margin-bottom:140px}
 .btn.green{background:var(--green);color:var(--on-green)}
 .btn.ghost{background:var(--icon-bg);color:var(--ink)}
@@ -128,7 +135,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
 .adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
 .version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
-.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:24px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 28px);pointer-events:none}
+.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:10px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 28px);pointer-events:none}
 .bar{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:430px;margin:0 auto;background:var(--bar-bg);border-radius:999px;padding:5px;pointer-events:auto}
 .bar::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bar-active);transition:transform .32s cubic-bezier(.65,0,.25,1)}
 .bar.ajustes::before{transform:translateX(100%)}
@@ -139,7 +146,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="../icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="../icon-192-v2.png" type="image/png"></head>
 <body>
 <main class="app">
   <header class="top">
@@ -157,13 +164,17 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
     <div class="amount">
       <span class="cur">R$</span>
       <input id="value" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor da compra em reais">
+      <button class="clear-btn" id="clearValue" type="button" aria-label="Limpar valor" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
 
     <div class="field">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
       <span class="lab"><b id="pctLabel">Cashback</b><small id="pctHint">Porcentagem que volta</small></span>
-      <span class="pill"><input id="pct" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Porcentagem de cashback"><span class="unit">%</span></span>
+      <span class="pill" id="pctPill"><input id="pct" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Porcentagem de cashback" aria-describedby="pctError"><span class="unit">%</span></span>
     </div>
+    <p class="field-error" id="pctError" role="alert" hidden></p>
 
     <div class="quick" id="quick" aria-label="Porcentagens rápidas"></div>
 
@@ -191,6 +202,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
       </div>
     </div>
 
+    <p class="formula" id="formula">Conta: valor da compra × porcentagem = quanto volta.</p>
     <p class="hint" id="hint">Digite o valor da compra e a porcentagem do cashback.</p>
 
     <div class="btn-row">
@@ -240,7 +252,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
       </div></div>
     </div>
 
-    <div class="version">Passo Certo Cashback · v1.1</div>
+    <div class="version">Passo Certo Cashback · v1.2</div>
   </section>
 
   <div class="bar-wrap">
@@ -388,12 +400,30 @@ function setRes(id,text,filled){
   el.textContent=text;
   el.classList.toggle("filled",!!filled);
 }
+function pctErrorMsg(){
+  var raw=$("pct").value.trim();
+  if(!raw)return "";
+  if(!/^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(raw.replace(/\s/g,"")))return "Digite só números na porcentagem. Exemplo: 5 ou 2,5.";
+  var pct=parseNum(raw);
+  if(!isFinite(pct))return "Digite só números na porcentagem. Exemplo: 5 ou 2,5.";
+  if(pct<0)return "A porcentagem não pode ser negativa.";
+  if(pct>100)return "A porcentagem não pode passar de 100%.";
+  return "";
+}
 function calc(){
   var value=parseNum($("value").value);
   var pct=parseNum($("pct").value);
   var cap=parseNum($("cap").value);
   var hasValue=isFinite(value)&&value>0;
-  var hasPct=isFinite(pct)&&pct>=0;
+  var err=pctErrorMsg();
+  var hasPct=!err&&isFinite(pct)&&pct>=0&&pct<=100;
+  $("clearValue").hidden=!$("value").value;
+  var errEl=$("pctError");
+  errEl.textContent=err;
+  errEl.hidden=!err;
+  $("pctPill").classList.toggle("invalid",!!err);
+  if(err)$("pct").setAttribute("aria-invalid","true");
+  else $("pct").removeAttribute("aria-invalid");
   var chips=document.querySelectorAll("#quick .chip");
   for(var i=0;i<chips.length;i++){
     chips[i].classList.toggle("sel",hasPct&&parseFloat(chips[i].getAttribute("data-quick"))===pct);
@@ -404,9 +434,14 @@ function calc(){
     setRes("resMain","R$ 0,00",false);
     setRes("resSecond","R$ 0,00",false);
     setRes("resThird",state.mode==="cashback"?"0%":"R$ 0,00",false);
-    $("hint").textContent=!hasValue
-      ?(state.mode==="cashback"?"Digite o valor da compra e a porcentagem do cashback.":"Digite o valor e a porcentagem.")
-      :"Agora digite a porcentagem.";
+    $("formula").textContent=state.mode==="cashback"
+      ?"Conta: valor da compra × porcentagem = quanto volta."
+      :"Conta: valor × porcentagem = resultado.";
+    $("hint").textContent=err
+      ?"Corrija a porcentagem para ver o resultado."
+      :(!hasValue
+        ?(state.mode==="cashback"?"Digite o valor da compra e a porcentagem do cashback.":"Digite o valor e a porcentagem.")
+        :"Agora digite a porcentagem.");
     $("copyBtn").disabled=true;
     $("saveBtn").disabled=true;
     return;
@@ -421,6 +456,9 @@ function calc(){
     setRes("resMain",brl(cashback),true);
     setRes("resSecond",brl(net),true);
     setRes("resThird",pctFmt(eff),true);
+    $("formula").textContent=capped
+      ?"Conta: "+brl(value)+" × "+pctFmt(pct)+" = "+brl(raw)+", limitado ao teto de "+brl(cap)+"."
+      :"Conta: "+brl(value)+" × "+pctFmt(pct)+" = "+brl(cashback)+" de volta.";
     if(capped){
       $("resMainSub").textContent="teto de "+brl(cap)+" atingido";
       $("hint").textContent="Sem o teto voltaria "+brl(raw)+". Com o teto, volta "+brl(cashback)+" e a porcentagem efetiva cai para "+pctFmt(eff)+".";
@@ -441,6 +479,7 @@ function calc(){
     setRes("resMain",brl(part),true);
     setRes("resSecond",brl(minus),true);
     setRes("resThird",brl(plus),true);
+    $("formula").textContent="Conta: "+brl(value)+" × "+pctFmt(pct)+" = "+brl(part)+".";
     $("hint").textContent=pctFmt(pct)+" de "+brl(value)+" é "+brl(part)+".";
     state.last={
       title:pctFmt(pct)+" de "+brl(value)+" = "+brl(part),
@@ -453,6 +492,11 @@ function calc(){
 }
 ["value","pct","cap"].forEach(function(id){
   $(id).addEventListener("input",calc);
+});
+$("clearValue").addEventListener("click",function(){
+  $("value").value="";
+  calc();
+  $("value").focus();
 });
 
 /* ---------- toast ---------- */
