@@ -5,107 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>
-try{var t=JSON.parse(localStorage.getItem('passo-certo-ton-v2')||localStorage.getItem('passo-certo-ton-v1')||'{}').theme;
+try{var d0=JSON.parse(localStorage.getItem('passo-certo-ton-v2')||localStorage.getItem('passo-certo-ton-v1')||'{}'),t=d0.theme;
 if(t==='escuro'||(t!=='claro'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))
-document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.documentElement.setAttribute('data-theme','dark');
+}catch(e){}
 </script>
 <link rel="icon" href="data:,">
 <meta name="description" content="Passo Certo: simule o valor certo para digitar na maquininha a partir do saldo em dólar do cartão, com spread, IOF, cashback e taxa da maquininha.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbee">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07130d">
 <title>Passo Certo — Cartões e maquininhas</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-/* Modo claro Verde folha: branco quente com degradê verde bem
-   clarinho e suave, verde escuro no principal e na barrinha ativa */
+/* Primeira versão aprovada: branco liso no claro, quase sem blocos,
+   linhas finas, círculos cinza sutis e verde só no principal. */
 :root{
   color-scheme:light;
-  --bg:#fcfdf6;
-  --bg-image:
-    radial-gradient(620px 420px at 88% -120px,rgba(168,217,148,.34) 0%,rgba(168,217,148,0) 70%),
-    radial-gradient(560px 430px at -12% 32%,rgba(199,235,178,.30) 0%,rgba(199,235,178,0) 70%),
-    radial-gradient(700px 470px at 50% 116%,rgba(144,201,124,.30) 0%,rgba(144,201,124,0) 72%),
-    linear-gradient(180deg,#f7fbee 0%,#fdfef8 38%,#fbfdf3 72%,#eef7e3 100%);
-  --ink:#122016; --muted:#3d5242; --faint:#47604d;
-  --line:#dce9d1; --circle:#ecf4e1; --green:#166534; --green-soft:#e0efce;
-  --icon:#2e4a34; --empty:#4d6350; --on-green:#fff;
-  --bar-bg:#e7f2da; --bar-ring:rgba(20,83,45,.16); --pill:#14532d;
-  --bar-text:#33473a; --bar-active:#fff; --bar-icon:#b7e4a8;
-  --bar-fade:#e7f3da;
-  --sheet-bg:#fdfef8; --handle:#c9dcb8; --overlay:rgba(18,40,24,.38);
-  --chip-text:#2e4a34; --chip-sel-bg:#14532d; --chip-sel-text:#fff;
-  --btn-bg:#14532d; --btn-text:#fff;
+  --bg:#ffffff; --bg-image:none;
+  --ink:#171717; --muted:#737373; --faint:#8a8a8a;
+  --line:#e7e7e7; --circle:#f3f3f3; --green:#00994d; --green-soft:#e8f7ee;
+  --icon:#222222; --empty:#c9cdd2; --on-green:#ffffff;
+  --sheet-bg:#ffffff; --handle:#dddddd; --overlay:rgba(0,0,0,.35);
+  --btn-bg:#111111; --btn-text:#ffffff;
   --danger-bg:#fdecec; --danger-text:#b42318;
-  --toast-bg:#14532d; --toast-text:#fff;
-  --check-bg:#166534; --check-border:#a9bfa9;
+  --toast-bg:#111111; --toast-text:#ffffff;
+  --check-border:#cfcfcf;
+  --icon-bg:#f3f3f3; --icon-fg:#222222;
+  --icon-active-bg:#111111; --icon-active-fg:#ffffff;
+  --bar-bg:#f3f3f3; --bar-active:#111111; --bar-active-text:#ffffff;
 }
-:root[data-theme="light"] .sheet{
-  background-image:linear-gradient(180deg,#f0f8e4 0%,#fdfef8 34%);
-  box-shadow:0 -18px 50px rgba(20,83,45,.18);
-}
-:root[data-theme="light"] .bar{box-shadow:inset 0 0 0 1px var(--bar-ring),0 12px 30px rgba(20,83,45,.16)}
+/* Escuro simples: preto suave com degradê verde profundo. */
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#000;
-  --bg-image:
-    radial-gradient(560px 380px at 16% -140px,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 48%,rgba(0,0,0,0) 74%),
-    radial-gradient(640px 420px at 50% 116%,rgba(255,255,255,.10) 0%,rgba(0,0,0,0) 70%),
-    linear-gradient(180deg,#0a0a0b 0%,#000 36%,#000 72%,#080809 100%);
-  --ink:#f7f7f8; --muted:#c9c9ce; --faint:#a9a9b0;
-  --line:rgba(255,255,255,.15); --circle:rgba(255,255,255,.09); --green:#a8d97a; --green-soft:rgba(255,255,255,.12);
-  --icon:#ededf0; --empty:#8e8e96; --on-green:#101408;
-  --bar-bg:#000; --bar-ring:rgba(255,255,255,.22); --pill:#2b2b30;
-  --bar-text:#c9c9ce; --bar-active:#fff; --bar-icon:#b8e986;
-  --bar-fade:#000;
-  --sheet-bg:#0b0b0c; --handle:#3a3a40; --overlay:rgba(0,0,0,.72);
-  --chip-text:#ededf0; --chip-sel-bg:#fff; --chip-sel-text:#000;
-  --btn-bg:#fff; --btn-text:#000;
+  --bg:#050807;
+  --bg-image:linear-gradient(180deg,#0a2115 0%,#050807 42%,#03140b 100%);
+  --ink:#f5f7f5; --muted:#aeb8b0; --faint:#8d9990;
+  --line:rgba(255,255,255,.13); --circle:rgba(255,255,255,.08);
+  --green:#35d07f; --green-soft:rgba(53,208,127,.16);
+  --icon:#f5f7f5; --empty:#5f6b62; --on-green:#04140a;
+  --sheet-bg:#101613; --handle:#334139; --overlay:rgba(0,0,0,.68);
+  --btn-bg:#f5f7f5; --btn-text:#111111;
   --danger-bg:rgba(255,80,80,.16); --danger-text:#ff9a92;
-  --toast-bg:#fff; --toast-text:#000;
-  --check-bg:#1e7a3c; --check-border:rgba(255,255,255,.7);
+  --toast-bg:#f5f7f5; --toast-text:#111111;
+  --check-border:rgba(255,255,255,.35);
+  --icon-bg:rgba(255,255,255,.08); --icon-fg:#f5f7f5;
+  --icon-active-bg:#f5f7f5; --icon-active-fg:#111111;
+  --bar-bg:rgba(255,255,255,.09); --bar-active:#050505; --bar-active-text:#ffffff;
 }
-/* Modo escuro Nocturne: anéis concêntricos granulados no topo,
-   faixas onduladas embaixo e grão sutil sobre o preto */
-:root[data-theme="dark"] body::before,
-:root[data-theme="dark"] body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-}
-:root[data-theme="dark"] body::before{
-  background-image:
-    repeating-radial-gradient(circle at 14% -6%,transparent 0 30px,rgba(255,255,255,.17) 31px 46px,transparent 47px 74px),
-    repeating-radial-gradient(ellipse 130% 52% at 50% 122%,transparent 0 26px,rgba(255,255,255,.13) 27px 40px,transparent 41px 66px);
-  -webkit-mask-image:
-    radial-gradient(ellipse 115% 52% at 8% -8%,#000 0%,transparent 74%),
-    linear-gradient(180deg,transparent 62%,#000 88%,#000 100%);
-  mask-image:
-    radial-gradient(ellipse 115% 52% at 8% -8%,#000 0%,transparent 74%),
-    linear-gradient(180deg,transparent 62%,#000 88%,#000 100%);
-  opacity:.75;
-}
-:root[data-theme="dark"] body::after{
-  background-image:radial-gradient(circle,rgba(255,255,255,.38) .6px,transparent 1.1px);
-  background-size:4px 4px;
-  -webkit-mask-image:
-    radial-gradient(ellipse 115% 55% at 10% -6%,#000 0%,transparent 76%),
-    linear-gradient(180deg,transparent 46%,#000 80%,#000 100%),
-    radial-gradient(ellipse 90% 70% at 50% 50%,transparent 42%,#000 100%);
-  mask-image:
-    radial-gradient(ellipse 115% 55% at 10% -6%,#000 0%,transparent 76%),
-    linear-gradient(180deg,transparent 46%,#000 80%,#000 100%),
-    radial-gradient(ellipse 90% 70% at 50% 50%,transparent 42%,#000 100%);
-  opacity:.18;
-}
-.moon-mark{display:none}
-:root[data-theme="dark"] .moon-mark{display:block;width:24px;height:24px;flex:0 0 auto;color:#fff}
-:root[data-theme="dark"] .brand span{color:#fff}
-:root[data-theme="dark"] .sheet{
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 -18px 50px rgba(0,0,0,.65);
-  background-image:
-    repeating-radial-gradient(circle at 6% -30%,transparent 0 26px,rgba(255,255,255,.10) 27px 38px,transparent 39px 62px);
-}
-:root[data-theme="dark"] .bar{box-shadow:inset 0 0 0 1px var(--bar-ring),0 14px 34px rgba(0,0,0,.7)}
-:root[data-theme="dark"] .pill{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-:root[data-theme="dark"] .btn.green{background:#fff;color:#000}
 html,body{margin:0;padding:0;background-color:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 body{background-image:var(--bg-image);background-repeat:no-repeat;transition:background-color .3s ease,color .3s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
@@ -117,30 +63,33 @@ svg{pointer-events:none}
 .brand span{color:var(--green)}
 .rate{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;font-weight:600;color:var(--ink);padding:0}
 .rate small{color:var(--muted);font-weight:500}
-.circle{width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--circle);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--icon);transition:background-color .3s ease,color .3s ease}
+.circle{width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--icon-bg);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--icon-fg);transition:background-color .25s ease,color .25s ease}
 .circle svg{width:17px;height:17px}
-.circle:active{background:var(--green-soft);color:var(--green)}
+.circle:active,button:active>.circle{background:var(--icon-active-bg);color:var(--icon-active-fg)}
 .screen{display:none;flex:1}
 .screen.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.pill{transition:none}.sheet{transition:none}.acc{transition:none}.chev.down svg{transition:none}body,.circle,.row .ic,.bar,.bar button,.bar button.active,.bar button svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.sheet{transition:none}.acc{transition:none}.chev.down svg{transition:none}body,.circle,.row .ic,.chev,.chip,.check,.bar button,.bar button svg{transition:none}}
 h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 24px}
 .amount{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .amount .cur{font-size:20px;font-weight:700;color:var(--muted)}
 .amount input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:42px;font-weight:800;letter-spacing:-.04em;color:var(--ink);background:transparent;padding:0;min-height:52px}
 .amount input::placeholder{color:var(--empty)}
 .swap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted);padding:0}
-.swap .circle{width:46px;height:46px}
+.swap .circle{width:48px;height:48px;border-radius:50%}
 .swap .circle svg{width:19px;height:19px}
 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line)}
-.row .ic{width:42px;height:42px;border-radius:50%;background:var(--circle);display:flex;align-items:center;justify-content:center;color:var(--icon);flex:0 0 auto;transition:background-color .3s ease,color .3s ease}
+.row .ic{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;color:var(--icon-fg);flex:0 0 auto;transition:background-color .25s ease,color .25s ease}
 .row .ic svg{width:19px;height:19px}
 .row .lab{flex:1;min-width:0}
 .row .lab b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
 .row .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
 .row .val{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
-.row .chev{color:var(--faint);display:flex}
-.row .chev svg{width:18px;height:18px}
+.chev{width:24px;height:24px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .25s ease,color .25s ease}
+.row .chev{color:var(--muted)}
+.chev svg{width:16px;height:16px}
+[aria-expanded="true"]>.chev,.pick-expand[aria-expanded="true"] .chev{color:var(--ink)}
+[data-adj][aria-expanded="true"] .ic{background:var(--green-soft);color:var(--green)}
 .row:active .ic{background:var(--green-soft);color:var(--green)}
 .result{padding:20px 0 2px}
 .res-line{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -181,8 +130,9 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .pick-line .pick{flex:1;min-width:0;border-bottom:0}
 .pick-expand{width:44px;height:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:0 0 auto;border-radius:50%}
 .pick-expand .chev{display:flex}
-.pick-expand svg{width:18px;height:18px}
-.pick-expand:active{background:var(--circle);color:var(--green)}
+.pick-expand svg{width:16px;height:16px}
+.pick-expand:active{background:transparent}
+.pick-expand:active .chev{color:var(--ink)}
 .pick-detail{padding:0 0 10px}
 .pick-detail .drow{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;color:var(--muted);font-weight:500}
 .pick-detail .drow b{color:var(--ink);font-weight:700;text-align:right}
@@ -190,19 +140,15 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
 .adj .row .lab b{font-weight:600}
 .version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
-.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:18px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(to top,var(--bar-fade) 78%,transparent)}
-.bar{position:relative;display:flex;background:var(--bar-bg);box-shadow:inset 0 0 0 1px var(--bar-ring);border-radius:999px;padding:5px;max-width:340px;margin:0 auto;transition:background-color .3s ease}
-.pill{position:absolute;top:5px;left:5px;width:calc(50% - 5px);height:calc(100% - 10px);background:var(--pill);border-radius:999px;transition:transform .38s cubic-bezier(.65,0,.25,1),background-color .3s ease}
-.bar.ajustes .pill{transform:translateX(100%)}
-.bar button{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--bar-text);background:transparent;border-radius:999px;padding:12px 0;transition:color .25s ease .1s,background-color 0s}
-.bar button svg{width:19px;height:19px;transition:color .25s ease .1s}
-/* Fundo próprio no item ativo (mesma cor do bloco deslizante): o texto
-   branco fica sobre o preto também para leitores de contraste, que não
-   enxergam o bloco posicionado atrás do botão. O atraso de .38s faz o
-   fundo só entrar quando o bloco deslizante chega, sem duplicar o preto
-   durante a transição; ao sair, o fundo some na hora. */
-.bar button.active{color:var(--bar-active);background:var(--pill);transition:color .25s ease .1s,background-color 0s .38s}
-.bar button.active svg{color:var(--bar-icon)}
+.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:18px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
+.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:430px;margin:0 auto;background:var(--bar-bg);border-radius:999px;padding:5px}
+.bar::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bar-active);transition:transform .32s cubic-bezier(.65,0,.25,1)}
+.bar.ajustes::before{transform:translateX(100%)}
+.bar button{position:relative;z-index:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:transparent;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;transition:color .25s ease}
+.bar button svg{width:22px;height:22px;transition:color .25s ease}
+.bar button.active{color:var(--bar-active-text)}
+.bar button.active svg{color:var(--green)}
+@media (prefers-reduced-motion:reduce){.bar::before{transition:none}}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .overlay{position:fixed;inset:0;background:var(--overlay);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
@@ -218,22 +164,22 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .pick .lab{flex:1;min-width:0}
 .pick .lab b{display:block;font-size:16px;font-weight:700}
 .pick .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
-.check{width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--check-border);color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.check{width:27px;height:27px;border-radius:50%;background:transparent;border:1.5px solid var(--check-border);color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .check svg{width:14px;height:14px}
-.pick.sel .check{background:var(--check-bg);border-color:var(--check-bg);color:#fff}
+.pick.sel .check{background:var(--green);border-color:var(--green);color:#ffffff}
 .field{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
 .field .lab{flex:1;min-width:0}
 .field .lab b{display:block;font-size:15px;font-weight:700}
 .field .lab small{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:500}
-.field input{width:88px;min-height:44px;border:0;outline:0;background:var(--circle);border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-align:center;padding:10px 6px;color:var(--ink)}
+.field input{width:88px;min-height:44px;border:0;outline:0;background:var(--icon-bg);border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-align:center;padding:10px 6px;color:var(--ink)}
 .field input:focus{background:var(--green-soft)}
 .field .unit{font-size:13px;font-weight:600;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}
-.chip{background:var(--circle);border-radius:999px;padding:12px 16px;min-height:44px;font-size:14px;font-weight:700;color:var(--chip-text)}
-.chip.sel{background:var(--chip-sel-bg);color:var(--chip-sel-text)}
+.chip{background:var(--icon-bg);border-radius:999px;padding:12px 16px;min-height:44px;font-size:14px;font-weight:700;color:var(--icon-fg);transition:background-color .25s ease,color .25s ease}
+.chip.sel{background:var(--icon-active-bg);color:var(--icon-active-fg)}
 .btn{display:block;width:100%;background:var(--btn-bg);color:var(--btn-text);border-radius:999px;padding:15px;font-size:15px;font-weight:700;margin-top:16px}
 .btn.green{background:var(--green);color:var(--on-green)}
-.btn.ghost{background:var(--circle);color:var(--ink)}
+.btn.ghost{background:var(--icon-bg);color:var(--ink)}
 .btn.danger{background:var(--danger-bg);color:var(--danger-text)}
 .note{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55;margin:10px 0}
 .note b{color:var(--ink)}
@@ -243,13 +189,13 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcfdf6"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
 <body>
 <main class="app">
   <header class="top">
-    <div class="brand"><svg class="moon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11.5" cy="10.5" r="3.1" fill="currentColor"/><path d="M20.6 14.4A9.4 9.4 0 1 1 9.6 3.4a7.7 7.7 0 1 0 11 11Z" fill="currentColor"/></svg>Passo Certo <span id="brandTab">Cartões</span></div>
+    <div class="brand">Passo Certo <span id="brandTab">Cartões</span></div>
     <button class="rate" id="rateBtn" aria-label="US$ R$ 5,67, editar cotação"><small>US$</small> <span id="rateVal">R$ 5,67</span>
-      <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+      <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
     </button>
   </header>
 
@@ -260,23 +206,23 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
       <span class="cur" id="cur">US$</span>
       <input id="value" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor em dólar">
       <button class="swap" id="swap">
-        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
         Trocar
       </button>
     </div>
 
     <button class="row" id="cardRow">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>
       <span class="lab"><small>Cartão</small><b id="cardName">Kast</b></span>
       <span class="val" id="cardFee"></span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
 
     <button class="row" id="machineRow">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.3 20.3a15 15 0 0 1 0-16.6"/><path d="M9.8 16.8a10 10 0 0 1 0-9.6"/><path d="M13.3 13.3a5 5 0 0 1 0-2.6"/><path d="M17.7 3.7a15 15 0 0 1 0 16.6" opacity=".35"/></svg></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.3 20.3a15 15 0 0 1 0-16.6"/><path d="M9.8 16.8a10 10 0 0 1 0-9.6"/><path d="M13.3 13.3a5 5 0 0 1 0-2.6"/><path d="M17.7 3.7a15 15 0 0 1 0 16.6" opacity=".35"/></svg></span>
       <span class="lab"><small>Maquininha</small><b id="machineName">Ton</b></span>
       <span class="val" id="machineFee"></span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
 
     <div class="result">
@@ -285,7 +231,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
           <div class="res-lab">Valor na maquininha</div>
           <div class="res-val" id="machineVal">R$ —</div>
         </div>
-        <button class="circle" id="copy" aria-label="Copiar valor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        <button class="circle" id="copy" aria-label="Copiar valor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       </div>
       <div class="res-line">
         <div>
@@ -299,31 +245,31 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
     <div class="more">
       <button class="row" data-acc="details" aria-expanded="false" aria-controls="acc-details">
         <span class="lab"><b>Ver detalhes</b></span>
-        <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="acc" id="acc-details" hidden><div class="acc-inner"><div class="acc-body" id="details"></div></div></div>
       <button class="row" data-acc="options" aria-expanded="false" aria-controls="acc-options">
         <span class="lab"><b>Mais opções</b></span>
-        <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="acc" id="acc-options" hidden><div class="acc-inner"><div class="acc-body" id="options">
         <button class="row" id="folgaRow">
           <span class="lab"><b>Folga de segurança</b><small>Valor que fica no cartão</small></span>
           <span class="val" id="folgaVal">US$ 0,10</span>
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
         <button class="row" id="rateRow">
           <span class="lab"><b>Cotação do dólar</b><small>Toque para editar</small></span>
           <span class="val" id="rateVal2">R$ 5,67</span>
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
         <button class="row" id="saveOp">
           <span class="lab"><b>Salvar no histórico</b><small>Guarda esta simulação</small></span>
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
         <button class="row" id="clearVal">
           <span class="lab"><b>Limpar valor</b></span>
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
       </div>
     </div></div></div>
@@ -332,14 +278,13 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
   <section class="screen adj" id="screen-ajustes" aria-labelledby="adjTitle">
     <h2 class="adj-title" id="adjTitle">Ajustes</h2>
     <div id="adjList"></div>
-    <p class="version">Passo Certo · versão 1.3</p>
+    <p class="version">Passo Certo · versão 1.5</p>
   </section>
 
   <div class="bar-wrap">
     <nav class="bar" id="bar" aria-label="Navegação principal">
-      <span class="pill"></span>
-      <button class="active" id="tabCartoes" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Cartões</button>
-      <button id="tabAjustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>Ajustes</button>
+      <button class="active" id="tabCartoes" aria-current="page" aria-label="Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span>Cartões</span></button>
+      <button id="tabAjustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg><span>Ajustes</span></button>
     </nav>
   </div>
 </main>
@@ -348,7 +293,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
   <div class="handle"></div>
   <div class="sheet-head"><h2 id="sheetTitle">Opções</h2>
-    <button class="circle" id="sheetClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="circle" id="sheetClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div id="sheetBody"></div>
 </div>
@@ -588,7 +533,7 @@ document.addEventListener('keydown',function(e){
 overlay.addEventListener('click',closeSheet);
 $('sheetClose').addEventListener('click',closeSheet);
 var CHECK='<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>';
-var CHEV='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
+var CHEV='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 
 function pickWrap(id,mainHtml,detailHtml,label){
@@ -747,11 +692,11 @@ var adjItems=[
   ['privacy','Dados e privacidade','<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/>'],
   ['help','Ajuda e dúvidas','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>']
 ];
-var CHEV_DOWN='<span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+var CHEV_DOWN='<span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
 $('adjList').innerHTML=adjItems.map(function(it){
   return '<div class="adj-item">'+
     '<button class="row" data-adj="'+it[0]+'" aria-expanded="false" aria-controls="panel-'+it[0]+'">'+
-    '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+it[2]+'</svg></span>'+
+    '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+it[2]+'</svg></span>'+
     '<span class="lab"><b>'+it[1]+'</b><small id="sub-'+it[0]+'"></small></span>'+CHEV_DOWN+'</button>'+
     '<div class="acc" id="panel-'+it[0]+'" hidden><div class="acc-inner"><div class="acc-body" id="body-'+it[0]+'"></div></div></div>'+
     '</div>';
