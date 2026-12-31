@@ -24,7 +24,6 @@
   --check-border:#cfcfcf;
   --icon-bg:#f3f3f3; --icon-fg:#222222;
   --icon-active-bg:#111111; --icon-active-fg:#ffffff;
-  --bar-bg:#f3f3f3; --bar-active:#111111; --bar-active-text:#ffffff;
 }
 /* Escuro: preto suave com degradê verde profundo. */
 :root[data-theme="dark"]{
@@ -40,21 +39,17 @@
   --check-border:rgba(255,255,255,.35);
   --icon-bg:rgba(255,255,255,.08); --icon-fg:#f5f7f5;
   --icon-active-bg:#f5f7f5; --icon-active-fg:#111111;
-  --bar-bg:rgba(255,255,255,.09); --bar-active:#050505; --bar-active-text:#ffffff;
 }
 html,body{margin:0;padding:0;background-color:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 body{background-image:var(--bg-image);background-repeat:no-repeat;transition:background-color .3s ease,color .3s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
 svg{pointer-events:none}
-.app{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 22px 0}
+.app{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 22px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 12px;white-space:nowrap}
 .brand{font-size:14px;white-space:nowrap;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
 .brand span{color:var(--green)}
-.screen{display:none;flex:1}
-.screen.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.acc{transition:none}.chev.down svg,.swap svg{transition:none}.bar::before{transition:none}body,.check,.bar button,.bar button svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.acc{transition:none}.chev.down svg,.swap svg{transition:none}body,.check{transition:none}}
 h1{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px}
 .amount{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .amount .cur{font-size:20px;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -128,27 +123,20 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
 .hist b{font-size:15px}
 .hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
-.adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
+.acc-sub{padding-left:14px}
+.acc-sub .row .lab b{font-size:15px}
 .version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
-.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:18px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
-.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:430px;margin:0 auto;background:var(--bar-bg);border-radius:999px;padding:5px}
-.bar::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bar-active);transition:transform .32s cubic-bezier(.65,0,.25,1)}
-.bar.ajustes::before{transform:translateX(100%)}
-.bar button{position:relative;z-index:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:transparent;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;transition:color .25s ease}
-.bar button svg{width:22px;height:22px;transition:color .25s ease}
-.bar button.active{color:var(--bar-active-text)}
-.bar button.active svg{color:var(--green)}
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon-192.png" type="image/png">
 <body>
 <main class="app">
   <header class="top">
-    <div class="brand">Passo Certo <span id="brandTab">Conversor</span></div>
+    <div class="brand">Passo Certo <span>Conversor</span></div>
   </header>
 
-  <section class="screen on" id="screen-conversor" aria-labelledby="question">
+  <section aria-labelledby="question">
     <h1 id="question">Quanto vale em<br>outra moeda?</h1>
 
     <div class="amount">
@@ -222,51 +210,43 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
           <button class="btn danger" id="clearHist" hidden>Limpar histórico</button>
         </div></div>
       </div>
-    </div>
-  </section>
 
-  <section class="screen" id="screen-ajustes" aria-labelledby="adjTitle">
-    <div class="adj-title" id="adjTitle">Ajustes</div>
-
-    <button class="row" id="themeToggle" aria-expanded="false" aria-controls="themeAcc">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></span>
-      <span class="lab"><b>Aparência</b><small>Claro, escuro ou do aparelho</small></span>
-      <span class="val" id="themeVal">Claro</span>
-      <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-    </button>
-    <div class="acc" id="themeAcc" hidden>
-      <div class="acc-inner"><div class="acc-body" id="themeList" role="radiogroup" aria-label="Aparência"></div></div>
-    </div>
-
-    <button class="row" id="howToggle" aria-expanded="false" aria-controls="howAcc">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
-      <span class="lab"><b>Como funciona</b><small>A conta, sem enrolação</small></span>
-      <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-    </button>
-    <div class="acc" id="howAcc" hidden>
-      <div class="acc-inner"><div class="acc-body">
-        <p class="note"><b>Resultado</b> = valor × cotação. A cotação é quanto vale <b>1</b> da moeda de origem na moeda de destino. Exemplo: 1 USD = 5,40 BRL, então US$ 100 viram R$ 540,00.</p>
-        <p class="note"><b>Na volta</b> mostra o caminho contrário: quanto vale 1 da moeda de destino na de origem (1 ÷ cotação).</p>
-        <p class="note">A cotação entra <b>automática</b> ao abrir e ao trocar de moeda, de fontes gratuitas (currency-api, ExchangeRate-API e Frankfurter). É cotação de mercado, sem as taxas do seu banco ou cartão.</p>
-        <p class="note">Quer usar a cotação do seu banco, cartão ou corretora? É só <b>editar o campo</b>: a sua cotação manual vale até você trocar de moeda. Sem internet, o app usa a última cotação salva.</p>
-      </div></div>
-    </div>
-
-    <div class="version">Passo Certo Conversor · v1.2</div>
-  </section>
-
-  <div class="bar-wrap">
-    <nav class="bar" id="bar" aria-label="Telas do app">
-      <button id="tabConversor" class="active" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m14 4 3 3-3 3"/><path d="M20 17H7"/><path d="m10 14-3 3 3 3"/></svg>
-        Conversor
+      <button class="row" id="ajustesToggle" aria-expanded="false" aria-controls="ajustesAcc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg></span>
+        <span class="lab"><b>Ajustes</b><small>Aparência e como funciona</small></span>
+        <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <button id="tabAjustes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>
-        Ajustes
-      </button>
-    </nav>
-  </div>
+      <div class="acc" id="ajustesAcc" hidden>
+        <div class="acc-inner"><div class="acc-body"><div class="acc-sub">
+          <button class="row" id="themeToggle" aria-expanded="false" aria-controls="themeAcc">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="lab"><b>Aparência</b><small>Claro, escuro ou do aparelho</small></span>
+            <span class="val" id="themeVal">Claro</span>
+            <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc" id="themeAcc" hidden>
+            <div class="acc-inner"><div class="acc-body" id="themeList" role="radiogroup" aria-label="Aparência"></div></div>
+          </div>
+
+          <button class="row" id="howToggle" aria-expanded="false" aria-controls="howAcc">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
+            <span class="lab"><b>Como funciona</b><small>A conta, sem enrolação</small></span>
+            <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc" id="howAcc" hidden>
+            <div class="acc-inner"><div class="acc-body">
+              <p class="note"><b>Resultado</b> = valor × cotação. A cotação é quanto vale <b>1</b> da moeda de origem na moeda de destino. Exemplo: 1 USD = 5,40 BRL, então US$ 100 viram R$ 540,00.</p>
+              <p class="note"><b>Na volta</b> mostra o caminho contrário: quanto vale 1 da moeda de destino na de origem (1 ÷ cotação).</p>
+              <p class="note">A cotação entra <b>automática</b> ao abrir e ao trocar de moeda, de fontes gratuitas (currency-api, ExchangeRate-API e Frankfurter). É cotação de mercado, sem as taxas do seu banco ou cartão.</p>
+              <p class="note">Quer usar a cotação do seu banco, cartão ou corretora? É só <b>editar o campo</b>: a sua cotação manual vale até você trocar de moeda. Sem internet, o app usa a última cotação salva.</p>
+            </div></div>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="version">Passo Certo Conversor · v1.3</div>
+  </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -375,24 +355,17 @@ var coinGroup=[["fromToggle","fromAcc"],["toToggle","toAcc"]];
 accordion("fromToggle","fromAcc",coinGroup);
 accordion("toToggle","toAcc",coinGroup);
 accordion("histToggle","histAcc");
-accordion("themeToggle","themeAcc");
-accordion("howToggle","howAcc");
-
-/* ---------- barrinha ---------- */
-function showTab(tab){
-  var ajustes=tab==="ajustes";
-  $("screen-conversor").classList.toggle("on",!ajustes);
-  $("screen-ajustes").classList.toggle("on",ajustes);
-  $("bar").classList.toggle("ajustes",ajustes);
-  $("tabConversor").classList.toggle("active",!ajustes);
-  $("tabAjustes").classList.toggle("active",ajustes);
-  if(ajustes){$("tabConversor").removeAttribute("aria-current");$("tabAjustes").setAttribute("aria-current","page");}
-  else{$("tabAjustes").removeAttribute("aria-current");$("tabConversor").setAttribute("aria-current","page");}
-  $("brandTab").textContent=ajustes?"Ajustes":"Conversor";
-  window.scrollTo(0,0);
-}
-$("tabConversor").addEventListener("click",function(){showTab("conversor")});
-$("tabAjustes").addEventListener("click",function(){showTab("ajustes")});
+var ajustesGroup=[["themeToggle","themeAcc"],["howToggle","howAcc"]];
+accordion("themeToggle","themeAcc",ajustesGroup);
+accordion("howToggle","howAcc",ajustesGroup);
+accordion("ajustesToggle","ajustesAcc");
+/* Fechar os Ajustes fecha também o que estiver aberto dentro. */
+$("ajustesToggle").addEventListener("click",function(){
+  if($("ajustesToggle").getAttribute("aria-expanded")==="true")return;
+  ajustesGroup.forEach(function(g){
+    if($(g[1]).classList.contains("open"))setAcc($(g[0]),$(g[1]),false);
+  });
+});
 
 /* ---------- listas de moedas ---------- */
 function coinListHTML(side){
