@@ -11,25 +11,39 @@ document.documentElement.setAttribute('data-theme','dark');}catch(e){}
 </script>
 <link rel="icon" href="data:,">
 <meta name="description" content="Passo Certo: simule o valor certo para digitar na maquininha a partir do saldo em dólar do cartão, com spread, IOF, cashback e taxa da maquininha.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbee">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>Passo Certo — Cartões e maquininhas</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* Modo claro Verde folha: branco quente com degradê verde bem
+   clarinho e suave, verde escuro no principal e na barrinha ativa */
 :root{
   color-scheme:light;
-  --bg:#fff; --bg-image:none;
-  --ink:#141414; --muted:#5f646d; --faint:#646a73;
-  --line:#eeeeef; --circle:#f5f5f6; --green:#007a3d; --green-soft:#e8f7ee;
-  --icon:#3c4046; --empty:#6e747e; --on-green:#fff;
-  --bar-bg:#f5f5f6; --bar-ring:transparent; --pill:#141414;
-  --bar-text:#3f444b; --bar-active:#fff; --bar-icon:#2ee06f;
-  --sheet-bg:#fff; --handle:#e3e5e8; --overlay:rgba(20,20,20,.38);
-  --chip-text:#3c4046; --chip-sel-bg:#141414; --chip-sel-text:#fff;
-  --btn-bg:#141414; --btn-text:#fff;
-  --danger-bg:#fdecec; --danger-text:#c62828;
-  --toast-bg:#141414; --toast-text:#fff;
+  --bg:#fcfdf6;
+  --bg-image:
+    radial-gradient(620px 420px at 88% -120px,rgba(168,217,148,.34) 0%,rgba(168,217,148,0) 70%),
+    radial-gradient(560px 430px at -12% 32%,rgba(199,235,178,.30) 0%,rgba(199,235,178,0) 70%),
+    radial-gradient(700px 470px at 50% 116%,rgba(144,201,124,.30) 0%,rgba(144,201,124,0) 72%),
+    linear-gradient(180deg,#f7fbee 0%,#fdfef8 38%,#fbfdf3 72%,#eef7e3 100%);
+  --ink:#122016; --muted:#3d5242; --faint:#47604d;
+  --line:#dce9d1; --circle:#ecf4e1; --green:#166534; --green-soft:#e0efce;
+  --icon:#2e4a34; --empty:#4d6350; --on-green:#fff;
+  --bar-bg:#e7f2da; --bar-ring:rgba(20,83,45,.16); --pill:#14532d;
+  --bar-text:#33473a; --bar-active:#fff; --bar-icon:#b7e4a8;
+  --bar-fade:#e7f3da;
+  --sheet-bg:#fdfef8; --handle:#c9dcb8; --overlay:rgba(18,40,24,.38);
+  --chip-text:#2e4a34; --chip-sel-bg:#14532d; --chip-sel-text:#fff;
+  --btn-bg:#14532d; --btn-text:#fff;
+  --danger-bg:#fdecec; --danger-text:#b42318;
+  --toast-bg:#14532d; --toast-text:#fff;
+  --check-bg:#166534; --check-border:#a9bfa9;
 }
+:root[data-theme="light"] .sheet{
+  background-image:linear-gradient(180deg,#f0f8e4 0%,#fdfef8 34%);
+  box-shadow:0 -18px 50px rgba(20,83,45,.18);
+}
+:root[data-theme="light"] .bar{box-shadow:inset 0 0 0 1px var(--bar-ring),0 12px 30px rgba(20,83,45,.16)}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#000;
@@ -42,11 +56,13 @@ document.documentElement.setAttribute('data-theme','dark');}catch(e){}
   --icon:#ededf0; --empty:#8e8e96; --on-green:#101408;
   --bar-bg:#000; --bar-ring:rgba(255,255,255,.22); --pill:#2b2b30;
   --bar-text:#c9c9ce; --bar-active:#fff; --bar-icon:#b8e986;
+  --bar-fade:#000;
   --sheet-bg:#0b0b0c; --handle:#3a3a40; --overlay:rgba(0,0,0,.72);
   --chip-text:#ededf0; --chip-sel-bg:#fff; --chip-sel-text:#000;
   --btn-bg:#fff; --btn-text:#000;
   --danger-bg:rgba(255,80,80,.16); --danger-text:#ff9a92;
   --toast-bg:#fff; --toast-text:#000;
+  --check-bg:#1e7a3c; --check-border:rgba(255,255,255,.7);
 }
 /* Modo escuro Nocturne: anéis concêntricos granulados no topo,
    faixas onduladas embaixo e grão sutil sobre o preto */
@@ -89,7 +105,6 @@ document.documentElement.setAttribute('data-theme','dark');}catch(e){}
 }
 :root[data-theme="dark"] .bar{box-shadow:inset 0 0 0 1px var(--bar-ring),0 14px 34px rgba(0,0,0,.7)}
 :root[data-theme="dark"] .pill{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-:root[data-theme="dark"] .pick.sel .check{background:#fff;color:#000}
 :root[data-theme="dark"] .btn.green{background:#fff;color:#000}
 html,body{margin:0;padding:0;background-color:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 body{background-image:var(--bg-image);background-repeat:no-repeat;transition:background-color .3s ease,color .3s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -175,7 +190,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
 .adj .row .lab b{font-weight:600}
 .version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
-.bar-wrap{position:sticky;bottom:0;padding:18px 0 calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(to top,var(--bg) 78%,transparent)}
+.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:18px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(to top,var(--bar-fade) 78%,transparent)}
 .bar{position:relative;display:flex;background:var(--bar-bg);box-shadow:inset 0 0 0 1px var(--bar-ring);border-radius:999px;padding:5px;max-width:340px;margin:0 auto;transition:background-color .3s ease}
 .pill{position:absolute;top:5px;left:5px;width:calc(50% - 5px);height:calc(100% - 10px);background:var(--pill);border-radius:999px;transition:transform .38s cubic-bezier(.65,0,.25,1),background-color .3s ease}
 .bar.ajustes .pill{transform:translateX(100%)}
@@ -203,9 +218,9 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .pick .lab{flex:1;min-width:0}
 .pick .lab b{display:block;font-size:16px;font-weight:700}
 .pick .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
-.check{width:26px;height:26px;border-radius:50%;background:var(--circle);color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.check{width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--check-border);color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .check svg{width:14px;height:14px}
-.pick.sel .check{background:var(--green);color:var(--on-green)}
+.pick.sel .check{background:var(--check-bg);border-color:var(--check-bg);color:#fff}
 .field{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
 .field .lab{flex:1;min-width:0}
 .field .lab b{display:block;font-size:15px;font-weight:700}
@@ -228,7 +243,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcfdf6"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
 <body>
 <main class="app">
   <header class="top">
@@ -370,7 +385,8 @@ function load(){
     base.rate=(+d.rate>0)?+d.rate:base.rate;
     base.inDollar=d.inDollar!==false;
     base.folga=(+d.folga>=0)?+d.folga:base.folga;
-    base.card=d.card||base.card; base.machine=d.machine||base.machine;
+    if('card' in d) base.card=d.card||null;
+    if('machine' in d) base.machine=d.machine||null;
     if(['claro','escuro','sistema'].indexOf(d.theme)>-1) base.theme=d.theme;
     if(!legacy&&Array.isArray(d.cards)) base.cards.forEach(function(c){
       var s=d.cards.filter(function(x){return x.id===c.id;})[0];
@@ -382,8 +398,8 @@ function load(){
       if(s&&+s.fee>=0)m.fee=+s.fee;
     });
     if(Array.isArray(d.history)) base.history=d.history.slice(0,50);
-    if(!base.cards.some(function(c){return c.id===base.card;})) base.card='kast';
-    if(!base.machines.some(function(m){return m.id===base.machine;})) base.machine='ton';
+    if(base.card&&!base.cards.some(function(c){return c.id===base.card;})) base.card='kast';
+    if(base.machine&&!base.machines.some(function(m){return m.id===base.machine;})) base.machine='ton';
     return base;
   }catch(e){ return clone(DEFAULTS); }
 }
@@ -399,8 +415,8 @@ if(window.matchMedia){
   if(mq.addEventListener) mq.addEventListener('change',applyTheme);
   else if(mq.addListener) mq.addListener(applyTheme);
 }
-function card(){return S.cards.filter(function(c){return c.id===S.card;})[0]||S.cards[0];}
-function machine(){return S.machines.filter(function(m){return m.id===S.machine;})[0]||S.machines[0];}
+function card(){return S.cards.filter(function(c){return c.id===S.card;})[0]||null;}
+function machine(){return S.machines.filter(function(m){return m.id===S.machine;})[0]||null;}
 function fmt(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function pct(v){return fmt(v)+'%';}
 function parse(v){
@@ -419,15 +435,23 @@ function calc(){
   $('rateVal').textContent='R$ '+fmt(S.rate);
   $('rateBtn').setAttribute('aria-label','US$ R$ '+fmt(S.rate)+', editar cotação');
   $('rateVal2').textContent='R$ '+fmt(S.rate);
-  $('cardName').textContent=c.name;
-  $('machineName').textContent=m.name;
-  $('cardFee').textContent=pct(c.spread);
-  $('machineFee').textContent=pct(m.fee);
+  $('cardName').textContent=c?c.name:'Selecione';
+  $('machineName').textContent=m?m.name:'Selecione';
+  $('cardFee').textContent=c?pct(c.spread):'';
+  $('machineFee').textContent=m?pct(m.fee):'';
   $('folgaVal').textContent='US$ '+fmt(S.folga);
   $('cur').textContent=S.inDollar?'US$':'R$';
   input.setAttribute('aria-label',S.inDollar?'Valor em dólar':'Valor em reais');
   $('question').innerHTML=S.inDollar?'Qual é o saldo<br>em dólar?':'Qual é o valor<br>em reais?';
   last=null;
+  if(!c||!m){
+    mv.textContent='R$ —'; nv.textContent='R$ —';
+    mv.classList.remove('filled'); nv.classList.remove('filled');
+    hint.textContent=!c&&!m?'Selecione o cartão e a maquininha para simular.'
+      :(!c?'Selecione um cartão para simular.':'Selecione uma maquininha para simular.');
+    setDetails(detailRows(null));
+    return;
+  }
   if(v<=0){
     mv.textContent='R$ —'; nv.textContent='R$ —';
     mv.classList.remove('filled'); nv.classList.remove('filled');
@@ -488,12 +512,12 @@ function detailRows(r){
   var c=card(), m=machine();
   var conv=[
     ['Cotação usada','US$ 1 = R$ '+fmt(S.rate)],
-    ['Cartão',c.name+' · spread '+pct(c.spread)],
-    ['IOF',pct(c.iof)],
+    ['Cartão',c?c.name+' · spread '+pct(c.spread):'Selecione'],
+    ['IOF',c?pct(c.iof):'—'],
     ['Folga de segurança','US$ '+fmt(S.folga)]
   ];
-  var maq=[['Maquininha',m.name+' · '+pct(m.fee)]];
-  var cb=[['Cashback',c.cashback?pct(c.cashback)+(c.teto?' · teto US$ '+fmt(c.teto)+'/mês':''):'Sem cashback']];
+  var maq=[['Maquininha',m?m.name+' · '+pct(m.fee):'Selecione']];
+  var cb=[['Cashback',!c?'Selecione o cartão':(c.cashback?pct(c.cashback)+(c.teto?' · teto US$ '+fmt(c.teto)+'/mês':''):'Sem cashback')]];
   if(r){
     conv.push(['Débito estimado no cartão','US$ '+fmt(r.debito)]);
     if(r.sobra!==null) conv.push(['Sobra estimada no cartão','US$ '+fmt(r.sobra)]);
@@ -501,9 +525,9 @@ function detailRows(r){
     maq.push(['Você recebe','R$ '+fmt(r.net)]);
     if(c.cashback) cb.push(['Cashback estimado (à parte)','US$ '+fmt(r.cbUsd)+' ≈ R$ '+fmt(r.cbBrl)]);
   }
-  return subAcc('det-conv','Conversão',c.name+' · spread '+pct(c.spread),drows(conv),true)+
-         subAcc('det-maq','Maquininha e líquido',m.name+' · '+pct(m.fee),drows(maq),false)+
-         subAcc('det-cb','Cashback',c.cashback?pct(c.cashback):'Sem cashback',drows(cb),false);
+  return subAcc('det-conv','Conversão',c?c.name+' · spread '+pct(c.spread):'Selecione o cartão',drows(conv),true)+
+         subAcc('det-maq','Maquininha e líquido',m?m.name+' · '+pct(m.fee):'Selecione a maquininha',drows(maq),false)+
+         subAcc('det-cb','Cashback',!c?'Selecione o cartão':(c.cashback?pct(c.cashback):'Sem cashback'),drows(cb),false);
 }
 function setDetails(html){
   var box=$('details');
@@ -573,8 +597,8 @@ function pickWrap(id,mainHtml,detailHtml,label){
     '<div class="acc" id="panel-pick-'+id+'" hidden><div class="acc-inner"><div class="pick-detail">'+detailHtml+'</div></div></div></div>';
 }
 function pickCard(){
-  openSheet('Cartão','<p class="sub">Toque para escolher. Na setinha, os detalhes de cada cartão.</p>'+S.cards.map(function(c){
-    var main='<button class="pick'+(c.id===S.card?' sel':'')+'" data-card="'+c.id+'">'+
+  openSheet('Cartão','<p class="sub">Toque para escolher. Toque de novo no escolhido para desmarcar. Na setinha, os detalhes de cada cartão.</p>'+S.cards.map(function(c){
+    var main='<button class="pick'+(c.id===S.card?' sel':'')+'" data-card="'+c.id+'" aria-pressed="'+(c.id===S.card)+'">'+
       '<span class="lab"><b>'+esc(c.name)+'</b><small>Spread '+pct(c.spread)+' · '+(c.cashback?'Cashback '+pct(c.cashback):'Sem cashback')+'</small></span>'+CHECK+'</button>';
     var detail=drows([
       ['Spread (conversão)',pct(c.spread)],
@@ -586,12 +610,20 @@ function pickCard(){
   }).join(''));
   bindGroup(sheet,'[data-pickacc]');
   sheet.querySelectorAll('[data-card]').forEach(function(b){
-    b.addEventListener('click',function(){ S.card=b.getAttribute('data-card'); save(); calc(); closeSheet(); });
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-card');
+      if(S.card===id){
+        S.card=null; save(); calc();
+        b.classList.remove('sel'); b.setAttribute('aria-pressed','false');
+      }else{
+        S.card=id; save(); calc(); closeSheet();
+      }
+    });
   });
 }
 function pickMachine(){
-  openSheet('Maquininha','<p class="sub">Toque para escolher. Na setinha, os detalhes de cada maquininha.</p>'+S.machines.map(function(m){
-    var main='<button class="pick'+(m.id===S.machine?' sel':'')+'" data-machine="'+m.id+'">'+
+  openSheet('Maquininha','<p class="sub">Toque para escolher. Toque de novo na escolhida para desmarcar. Na setinha, os detalhes de cada maquininha.</p>'+S.machines.map(function(m){
+    var main='<button class="pick'+(m.id===S.machine?' sel':'')+'" data-machine="'+m.id+'" aria-pressed="'+(m.id===S.machine)+'">'+
       '<span class="lab"><b>'+esc(m.name)+'</b><small>'+esc(m.detail)+' · '+pct(m.fee)+'</small></span>'+CHECK+'</button>';
     var detail=drows([
       ['Taxa',pct(m.fee)],
@@ -601,7 +633,15 @@ function pickMachine(){
   }).join(''));
   bindGroup(sheet,'[data-pickacc]');
   sheet.querySelectorAll('[data-machine]').forEach(function(b){
-    b.addEventListener('click',function(){ S.machine=b.getAttribute('data-machine'); save(); calc(); closeSheet(); });
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-machine');
+      if(S.machine===id){
+        S.machine=null; save(); calc();
+        b.classList.remove('sel'); b.setAttribute('aria-pressed','false');
+      }else{
+        S.machine=id; save(); calc(); closeSheet();
+      }
+    });
   });
 }
 $('cardRow').addEventListener('click',pickCard);
@@ -875,6 +915,9 @@ function renderAdjBody(kind){
   }
   if(kind==='calibrate'){
     var c=card();
+    if(!c){
+      body.innerHTML='<p class="note">Selecione um cartão na tela Cartões para calibrar.</p>';
+    }else{
     body.innerHTML=
       subAcc('cal-how','Como calibrar','Com uma compra real no '+esc(c.name),
         '<p class="note">Depois de uma compra real no <b>'+esc(c.name)+'</b>, informe os valores abaixo. O app descobre o custo real de conversão e salva como spread do cartão.</p>')+
@@ -903,6 +946,7 @@ function renderAdjBody(kind){
       c.spread=Math.round(Math.max(spread,0)*100)/100;
       save(); calc(); toast(c.name+': spread de '+pct(c.spread)+' salvo');
     });
+    }
   }
   if(kind==='history'){
     if(!S.history.length){
