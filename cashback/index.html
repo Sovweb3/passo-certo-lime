@@ -226,7 +226,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
     <button class="row" id="themeToggle" aria-expanded="false" aria-controls="themeAcc">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></span>
       <span class="lab"><b>Aparência</b><small>Claro, escuro ou do aparelho</small></span>
-      <span class="val" id="themeVal">Sistema</span>
+      <span class="val" id="themeVal">Claro</span>
       <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
     <div class="acc" id="themeAcc" hidden>
@@ -269,7 +269,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var state={mode:"cashback",theme:"sistema",hist:[],last:null};
+var state={mode:"cashback",theme:"claro",hist:[],last:null};
 
 /* ---------- formatação ---------- */
 function parseNum(s){
