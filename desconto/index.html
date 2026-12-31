@@ -40,9 +40,9 @@ h1{font-size:40px;line-height:1.08;margin:22px 0}
 <main>
 <div class="brand">Passo Certo <b>Desconto</b></div>
 <h1 id="titulo">Quanto fica com desconto?</h1>
-<div class="modes" role="tablist">
-<button id="mDesconto" class="active" type="button">Desconto</button>
-<button id="mPorcentagem" type="button">Porcentagem</button>
+<div class="modes" role="tablist" aria-label="Modo de cálculo">
+<button id="mDesconto" class="active" type="button" role="tab" aria-selected="true">Desconto</button>
+<button id="mPorcentagem" type="button" role="tab" aria-selected="false">Porcentagem</button>
 </div>
 <label class="valor"><span>R$</span><input id="valor" inputmode="decimal" placeholder="0,00" aria-label="Valor em reais"></label>
 <div class="row"><div><strong id="rotuloPct">Desconto</strong><small id="ajudaPct">Porcentagem de desconto</small></div>
@@ -83,8 +83,8 @@ function calc(){
  document.querySelectorAll('#quick button').forEach(function(b){b.classList.toggle('active',parseFloat(b.dataset.p)===p&&p>0)});
 }
 [1,2,3,5,10].forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p+'%';b.dataset.p=p;b.onclick=function(){document.getElementById('pct').value=String(p).replace('.',',');calc()};document.getElementById('quick').appendChild(b)});
-document.getElementById('mDesconto').onclick=function(){modo='desconto';this.classList.add('active');document.getElementById('mPorcentagem').classList.remove('active');calc()};
-document.getElementById('mPorcentagem').onclick=function(){modo='porcentagem';this.classList.add('active');document.getElementById('mDesconto').classList.remove('active');calc()};
+document.getElementById('mDesconto').onclick=function(){modo='desconto';this.classList.add('active');this.setAttribute('aria-selected','true');var o=document.getElementById('mPorcentagem');o.classList.remove('active');o.setAttribute('aria-selected','false');calc()};
+document.getElementById('mPorcentagem').onclick=function(){modo='porcentagem';this.classList.add('active');this.setAttribute('aria-selected','true');var o=document.getElementById('mDesconto');o.classList.remove('active');o.setAttribute('aria-selected','false');calc()};
 ['valor','pct'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
 document.getElementById('limpar').onclick=function(){document.getElementById('valor').value='';document.getElementById('pct').value='';calc()};
 document.getElementById('copiar').onclick=function(){var t=document.getElementById('r1nome').textContent+': '+document.getElementById('r1').textContent+' | '+document.getElementById('r2nome').textContent+': '+document.getElementById('r2').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copiado';var b=this;setTimeout(function(){b.textContent='Copiar resultado'},1500)};
