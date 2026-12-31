@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passo Certo Desconto</title>
+<meta name="description" content="Calculadora de desconto e porcentagem em reais.">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon-192-v2.png" type="image/png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#111}
+main{max-width:520px;margin:0 auto;padding:28px 22px 120px}
+.brand{font-size:17px}.brand b{color:#007a3d}
+h1{font-size:40px;line-height:1.08;margin:22px 0}
+.modes{display:flex;gap:10px}.modes button{border:0;border-radius:999px;padding:16px 22px;font-size:17px;background:#f3f3f3;color:#111;cursor:pointer}
+.modes button.active{background:#111;color:#fff}
+.valor{display:flex;align-items:baseline;gap:12px;margin:34px 0 10px;border-bottom:1px solid #e5e5e5;padding-bottom:18px}
+.valor span{font-size:24px;color:#555}.valor input{border:0;outline:0;font-size:56px;font-weight:700;width:100%;color:#111;background:transparent}
+.valor input::placeholder{color:#6b7280}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid #eee}
+.row small{display:block;color:#555;margin-top:4px;font-size:15px}
+.pill{background:#f3f3f3;border-radius:999px;padding:14px 18px;display:flex;gap:6px;align-items:center}
+.pill input{border:0;background:transparent;outline:0;font-size:20px;width:70px;text-align:right}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.quick button{border:0;background:#f3f3f3;border-radius:999px;min-height:48px;font-size:16px;cursor:pointer}
+.quick button.active{background:#111;color:#fff}
+.result{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid #eee;color:#444}
+.result strong{font-size:34px;color:#374151}
+.actions{display:flex;gap:10px;margin-top:22px}.actions button{flex:1;border:0;border-radius:999px;padding:16px;font-size:16px;background:#111;color:#fff;cursor:pointer}
+.actions button+button{background:#f3f3f3;color:#111}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(480px,calc(100% - 32px));background:#f3f3f3;border-radius:999px;display:flex;padding:6px}
+.bar button{flex:1;border:0;border-radius:999px;padding:16px;font-size:17px;background:transparent;color:#374151}
+.bar button.active{background:#111;color:#fff}
+@media(prefers-color-scheme:dark){body{background:#0b120d;color:#f5f5f5}.modes button,.pill,.quick button,.bar{background:#1c2822;color:#eee}.modes button.active,.quick button.active,.bar button.active{background:#f5f5f5;color:#111}.valor input{color:#fff}.result strong{color:#d1d5db}.row small,.result{color:#cbd5e1}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Passo Certo <b>Desconto</b></div>
+<h1 id="titulo">Quanto fica com desconto?</h1>
+<div class="modes" role="tablist">
+<button id="mDesconto" class="active" type="button">Desconto</button>
+<button id="mPorcentagem" type="button">Porcentagem</button>
+</div>
+<label class="valor"><span>R$</span><input id="valor" inputmode="decimal" placeholder="0,00" aria-label="Valor em reais"></label>
+<div class="row"><div><strong id="rotuloPct">Desconto</strong><small id="ajudaPct">Porcentagem de desconto</small></div>
+<label class="pill"><input id="pct" inputmode="decimal" placeholder="0" aria-label="Porcentagem"><span>%</span></label></div>
+<div class="quick" id="quick"></div>
+<div class="result"><span id="r1nome">Você economiza</span><strong id="r1">R$ 0,00</strong></div>
+<div class="result"><span id="r2nome">Valor final</span><strong id="r2">R$ 0,00</strong></div>
+<div class="result" id="linha3" hidden><span>Com acréscimo</span><strong id="r3">R$ 0,00</strong></div>
+<div class="actions"><button id="copiar" type="button">Copiar resultado</button><button id="limpar" type="button">Limpar</button></div>
+</main>
+<nav class="bar" aria-label="Telas do app"><button class="active" type="button">% Desconto</button><button type="button" onclick="alert('Aparência segue o sistema do celular.')">Ajustes</button></nav>
+<script>
+var modo='desconto';
+function num(id){var v=document.getElementById(id).value.replace(/\./g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)||n<0?0:n}
+function brl(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function calc(){
+ var v=num('valor'),p=num('pct'),parte=v*p/100;
+ if(modo==='desconto'){
+  document.getElementById('titulo').textContent='Quanto fica com desconto?';
+  document.getElementById('rotuloPct').textContent='Desconto';
+  document.getElementById('ajudaPct').textContent='Porcentagem de desconto';
+  document.getElementById('r1nome').textContent='Você economiza';
+  document.getElementById('r2nome').textContent='Valor final';
+  document.getElementById('r1').textContent=brl(parte);
+  document.getElementById('r2').textContent=brl(v-parte);
+  document.getElementById('linha3').hidden=true;
+ }else{
+  document.getElementById('titulo').textContent='Quanto é essa porcentagem?';
+  document.getElementById('rotuloPct').textContent='Porcentagem';
+  document.getElementById('ajudaPct').textContent='Porcentagem do valor';
+  document.getElementById('r1nome').textContent='Resultado';
+  document.getElementById('r2nome').textContent='Com desconto';
+  document.getElementById('r1').textContent=brl(parte);
+  document.getElementById('r2').textContent=brl(v-parte);
+  document.getElementById('r3').textContent=brl(v+parte);
+  document.getElementById('linha3').hidden=false;
+ }
+ document.querySelectorAll('#quick button').forEach(function(b){b.classList.toggle('active',parseFloat(b.dataset.p)===p&&p>0)});
+}
+[1,2,3,5,10].forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p+'%';b.dataset.p=p;b.onclick=function(){document.getElementById('pct').value=String(p).replace('.',',');calc()};document.getElementById('quick').appendChild(b)});
+document.getElementById('mDesconto').onclick=function(){modo='desconto';this.classList.add('active');document.getElementById('mPorcentagem').classList.remove('active');calc()};
+document.getElementById('mPorcentagem').onclick=function(){modo='porcentagem';this.classList.add('active');document.getElementById('mDesconto').classList.remove('active');calc()};
+['valor','pct'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+document.getElementById('limpar').onclick=function(){document.getElementById('valor').value='';document.getElementById('pct').value='';calc()};
+document.getElementById('copiar').onclick=function(){var t=document.getElementById('r1nome').textContent+': '+document.getElementById('r1').textContent+' | '+document.getElementById('r2nome').textContent+': '+document.getElementById('r2').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copiado';var b=this;setTimeout(function(){b.textContent='Copiar resultado'},1500)};
+calc();
+</script>
+</body>
+</html>
