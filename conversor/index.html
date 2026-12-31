@@ -141,8 +141,54 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
 .version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
 .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- Os 5 itens do vídeo de UI (v1.6) ---- */
+:root{--skeleton:#e2e2e2;--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme="dark"]{--skeleton:rgba(255,255,255,.16)}
+/* 5) Focus ring verde visível em campos e botões */
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.amount{border-radius:12px;transition:box-shadow .3s var(--spring)}
+.amount:focus-within{box-shadow:0 0 0 3px var(--green)}
+.amount input:focus-visible,.rate-pill input:focus-visible{outline:none}
+.rate-pill{position:relative;transition:box-shadow .3s var(--spring),background-color .25s ease}
+.rate-pill:focus-within{box-shadow:0 0 0 3px var(--green)}
+/* 2) Skeleton cinza pulsando na cotação enquanto busca */
+.rate-pill.loading input{color:transparent}
+.rate-pill.loading input::placeholder{color:transparent}
+.rate-pill.loading::after{content:"";position:absolute;right:48px;top:50%;width:62px;height:14px;margin-top:-7px;border-radius:999px;background:var(--skeleton);animation:skeletonPulse 1.1s ease-in-out infinite alternate;pointer-events:none}
+@keyframes skeletonPulse{from{opacity:.4}to{opacity:1}}
+/* 3) Spring: leve overshoot no que muda de estado */
+.btn,.swap,.field .pill,.field .ic,.row .ic,.check{transition:transform .38s var(--spring),background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn:active:not([disabled]),.swap:active{transform:scale(.96)}
+.swap svg{transition:transform .45s var(--spring)}
+.check{transform:scale(.92)}
+.pick.sel .check{transform:scale(1.06)}
+.chev.down svg{transition:transform .4s var(--spring)}
+.acc{transition:grid-template-rows .42s cubic-bezier(.34,1.25,.64,1)}
+.acc-inner{transition:visibility 0s linear .42s}
+/* 1) Toast sobe com spring e some sozinho */
+.toast{transition:opacity .25s ease,transform .38s var(--spring)}
+/* 4) Stagger: blocos surgem um depois do outro ao abrir (<600ms no total) */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top,section>*{animation:rise .32s cubic-bezier(.22,.9,.32,1) both}
+section>*:nth-child(1){animation-delay:30ms}
+section>*:nth-child(2){animation-delay:60ms}
+section>*:nth-child(3){animation-delay:90ms}
+section>*:nth-child(5){animation-delay:120ms}
+section>*:nth-child(6){animation-delay:150ms}
+section>*:nth-child(8){animation-delay:180ms}
+section>*:nth-child(9){animation-delay:200ms}
+section>*:nth-child(10){animation-delay:215ms}
+section>*:nth-child(11){animation-delay:230ms}
+section>*:nth-child(n+12){animation-delay:230ms}
+@media (prefers-reduced-motion:reduce){
+  .top,section>*{animation:none}
+  .rate-pill.loading::after{animation:none}
+  .btn,.swap,.field .pill,.field .ic,.row .ic,.check,.chev.down svg,.swap svg,.acc,.toast,.amount,.rate-pill{transition:none}
+  .btn:active:not([disabled]),.swap:active{transform:none}
+}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon-192.png" type="image/png"></head>
 <body>
 <main class="app">
   <header class="top">
@@ -186,7 +232,7 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
     <div class="field">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px"><path d="M4 7h13"/><path d="m14 4 3 3-3 3"/><path d="M20 17H7"/><path d="m10 14-3 3 3 3"/></svg></span>
       <span class="lab"><b>Cotação</b><small id="rateHint">1 USD vale quantos BRL?</small></span>
-      <span class="rate-pill"><input id="rate" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Cotação: quanto vale 1 da moeda de origem na moeda de destino"><span class="unit" id="rateUnit">BRL</span></span>
+      <span class="rate-pill" id="ratePill"><input id="rate" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Cotação: quanto vale 1 da moeda de origem na moeda de destino"><span class="unit" id="rateUnit">BRL</span></span>
     </div>
     <p class="rate-src" id="rateSrc" role="status">Buscando cotação automática…</p>
 
@@ -258,7 +304,7 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
       </div>
     </div>
 
-    <div class="version">Passo Certo Conversor · v1.5</div>
+    <div class="version">Passo Certo Conversor · v1.6</div>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -496,8 +542,13 @@ function fetchJSON(url){
     throw e;
   });
 }
+function setRateLoading(on){
+  $("ratePill").classList.toggle("loading",!!on);
+  $("rate").setAttribute("aria-busy",on?"true":"false");
+}
 function fetchRate(keepRate){
   state.manual=false;
+  setRateLoading(true);
   var reqId=++state.reqId;
   var from=state.from,to=state.to,pair=from+"-"+to;
   var cached=readCache()[pair];
@@ -524,6 +575,7 @@ function fetchRate(keepRate){
     if(!hit){rateFailed(reqId,cached);return}
     saveCache(pair,hit.rate,hit.source);
     if(reqId!==state.reqId||state.manual)return;
+    setRateLoading(false);
     $("rate").value=rateInputText(hit.rate);
     $("rateSrc").textContent="Automática · "+hit.source+" · "+fmtWhen(Date.now());
     calc();
@@ -531,6 +583,7 @@ function fetchRate(keepRate){
 }
 function rateFailed(reqId,cached){
   if(reqId!==state.reqId||state.manual)return;
+  setRateLoading(false);
   var rate=parseNum($("rate").value);
   if(isFinite(rate)&&rate>0){
     $("rateSrc").textContent=cached
@@ -583,6 +636,7 @@ $("value").addEventListener("input",calc);
 $("rate").addEventListener("input",function(){
   /* Cotação digitada tem prioridade até trocar de moeda. */
   state.manual=true;
+  setRateLoading(false);
   $("rateSrc").textContent="Cotação manual · vale até trocar de moeda";
   calc();
 });
@@ -594,14 +648,14 @@ function toast(msg){
   t.textContent=msg;
   t.classList.add("on");
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){t.classList.remove("on")},2200);
+  toastTimer=setTimeout(function(){t.classList.remove("on")},2000);
 }
 
 /* ---------- copiar ---------- */
 $("copyBtn").addEventListener("click",function(){
   if(!state.last)return;
   var text=state.last.copy;
-  function done(){toast("Resultado copiado")}
+  function done(){toast("Copiado")}
   function fallback(){
     var ta=document.createElement("textarea");
     ta.value=text;
@@ -636,7 +690,7 @@ $("saveBtn").addEventListener("click",function(){
   state.hist.unshift({title:state.last.title,detail:state.last.detail});
   if(state.hist.length>30)state.hist.length=30;
   renderHist();
-  toast("Guardado no histórico");
+  toast("Salvo no histórico");
 });
 $("clearHist").addEventListener("click",function(){
   state.hist=[];

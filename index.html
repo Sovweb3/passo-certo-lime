@@ -191,8 +191,43 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist b{font-size:15px}
 .hist small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
+
+/* v1.6 — toast, spring, stagger e focus ring */
+:root{--spring:cubic-bezier(.34,1.45,.64,1);--spring-soft:cubic-bezier(.34,1.25,.64,1)}
+.toast{transition:opacity .22s ease,transform .38s var(--spring)}
+.sheet{transition:transform .42s var(--spring-soft),background-color .3s ease,visibility 0s linear .42s}
+.sheet.on{transition:transform .42s var(--spring-soft),background-color .3s ease}
+.acc{transition:grid-template-rows .42s var(--spring-soft)}
+.chev.down svg{transition:transform .38s var(--spring)}
+.circle,.row .ic,.chip,.check,.bar button{transition:background-color .25s ease,color .25s ease,transform .38s var(--spring)}
+@keyframes springPop{0%{transform:scale(.95)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+.bar button.active{animation:springPop .4s var(--spring)}
+.chip.sel{animation:springPop .38s var(--spring)}
+.pick.sel .check{animation:springPop .38s var(--spring)}
+.circle:active,button:active>.circle{transform:scale(.92)}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{animation:riseIn .24s ease both}
+#screen-cartoes>*{animation:riseIn .24s ease both}
+#screen-cartoes>*:nth-child(1){animation-delay:.05s}
+#screen-cartoes>*:nth-child(2){animation-delay:.1s}
+#screen-cartoes>*:nth-child(3){animation-delay:.15s}
+#screen-cartoes>*:nth-child(4){animation-delay:.2s}
+#screen-cartoes>*:nth-child(5){animation-delay:.25s}
+#screen-cartoes>*:nth-child(6){animation-delay:.3s}
+.bar-wrap{animation:riseIn .24s ease .35s both}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.amount{transition:border-color .2s ease,box-shadow .2s ease}
+.amount:focus-within{border-bottom-color:var(--green);box-shadow:0 2px 0 var(--green)}
+.amount input:focus-visible{outline:none}
+.field input:focus{box-shadow:0 0 0 3px var(--green-soft),inset 0 0 0 2px var(--green)}
+.field input:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){
+  .top,#screen-cartoes>*,.bar-wrap,.bar button.active,.chip.sel,.pick.sel .check{animation:none}
+  .toast,.sheet,.acc,.chev.down svg,.circle,.row .ic,.chip,.check,.bar button,.amount{transition:none}
+  .circle:active,button:active>.circle{transform:none}
+}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"></head>
 <body>
 <main class="app">
   <header class="top">
@@ -281,7 +316,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
   <section class="screen adj" id="screen-ajustes" aria-labelledby="adjTitle">
     <h2 class="adj-title" id="adjTitle">Ajustes</h2>
     <div id="adjList"></div>
-    <p class="version">Passo Certo · versão 1.5</p>
+    <p class="version">Passo Certo · versão 1.6</p>
   </section>
 
   <div class="bar-wrap">
@@ -640,13 +675,13 @@ $('folgaRow').addEventListener('click',editFolga);
 
 function toast(msg){
   var t=$('toast'); t.textContent=msg; t.classList.add('on');
-  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},1800);
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},2000);
 }
 $('copy').addEventListener('click',function(){
   if(!last){ toast('Digite um valor primeiro'); return; }
   var txt=fmt(last.digite);
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){toast('Copiado: R$ '+txt);},
+    navigator.clipboard.writeText(txt).then(function(){toast('Copiado');},
       function(){toast('Valor: R$ '+txt);});
   }else toast('Valor: R$ '+txt);
 });

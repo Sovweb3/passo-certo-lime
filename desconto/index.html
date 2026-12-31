@@ -35,6 +35,25 @@ h1{font-size:40px;line-height:1.08;margin:22px 0}
 .bar button.active{background:#111;color:#fff}
 @media(prefers-color-scheme:dark){body{background:#0b120d;color:#f5f5f5}.modes button,.pill,.quick button,.bar{background:#1c2822;color:#eee}.modes button.active,.quick button.active,.bar button.active{background:#f5f5f5;color:#111}.valor input{color:#fff}.result strong{color:#d1d5db}.row small,.result{color:#cbd5e1}}
 </style>
+
+<style>
+/* Itens do vídeo de UI (31/12/2026): toast, spring, stagger, focus ring */
+.modes button,.quick button,.actions button{transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.modes button:active,.quick button:active,.actions button:active{transform:scale(.96)}
+main>*{animation:rise .32s ease both}
+main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}
+main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(5){animation-delay:.2s}
+main>*:nth-child(6){animation-delay:.23s}main>*:nth-child(7){animation-delay:.26s}
+main>*:nth-child(8){animation-delay:.29s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:focus-visible{outline:3px solid #007a3d;outline-offset:2px}
+.valor:focus-within,.pill:focus-within{outline:3px solid #007a3d;outline-offset:2px;border-radius:14px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#111;color:#fff;
+padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;
+transition:all .35s cubic-bezier(.34,1.56,.64,1);z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <main>
@@ -52,7 +71,7 @@ h1{font-size:40px;line-height:1.08;margin:22px 0}
 <div class="result"><span id="r2nome">Valor final</span><strong id="r2">R$ 0,00</strong></div>
 <div class="result" id="linha3" hidden><span>Com acréscimo</span><strong id="r3">R$ 0,00</strong></div>
 <div class="actions"><button id="copiar" type="button">Copiar resultado</button><button id="limpar" type="button">Limpar</button></div>
-</main>
+</main><div id="toast" role="status" aria-live="polite"></div>
 <nav class="bar" aria-label="Telas do app"><button class="active" type="button">% Desconto</button><button type="button" onclick="alert('Aparência segue o sistema do celular.')">Ajustes</button></nav>
 <script>
 var modo='desconto';
@@ -87,7 +106,7 @@ document.getElementById('mDesconto').onclick=function(){modo='desconto';this.cla
 document.getElementById('mPorcentagem').onclick=function(){modo='porcentagem';this.classList.add('active');this.setAttribute('aria-selected','true');var o=document.getElementById('mDesconto');o.classList.remove('active');o.setAttribute('aria-selected','false');calc()};
 ['valor','pct'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
 document.getElementById('limpar').onclick=function(){document.getElementById('valor').value='';document.getElementById('pct').value='';calc()};
-document.getElementById('copiar').onclick=function(){var t=document.getElementById('r1nome').textContent+': '+document.getElementById('r1').textContent+' | '+document.getElementById('r2nome').textContent+': '+document.getElementById('r2').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copiado';var b=this;setTimeout(function(){b.textContent='Copiar resultado'},1500)};
+document.getElementById('copiar').onclick=function(){var t=document.getElementById('r1nome').textContent+': '+document.getElementById('r1').textContent+' | '+document.getElementById('r2nome').textContent+': '+document.getElementById('r2').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copiado';var tt=document.getElementById('toast');tt.textContent='Copiado';tt.classList.add('show');setTimeout(function(){tt.classList.remove('show')},2000);var b=this;setTimeout(function(){b.textContent='Copiar resultado'},1500)};
 calc();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body>
