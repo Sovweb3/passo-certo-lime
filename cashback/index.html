@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<meta name="description" content="Passo Certo Cashback: calcule quanto você recebe de volta, o valor líquido pago e a porcentagem efetiva, com teto opcional.">
+<meta name="description" content="Passo Certo Cashback: calcule quanto você recebe de volta, o valor líquido pago e a porcentagem efetiva.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07130d">
 <title>Passo Certo Cashback</title>
@@ -178,11 +178,6 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 
     <div class="quick" id="quick" aria-label="Porcentagens rápidas"></div>
 
-    <div class="field" id="capField">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 21h20"/><path d="M12 9V5"/></svg></span>
-      <span class="lab"><b>Teto</b><small>Opcional. Máximo que volta</small></span>
-      <span class="pill"><span class="unit">R$</span><input id="cap" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Teto do cashback em reais, opcional"></span>
-    </div>
 
     <div class="result" aria-live="polite">
       <div class="res-line">
@@ -245,9 +240,9 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
     </button>
     <div class="acc" id="howAcc" hidden>
       <div class="acc-inner"><div class="acc-body">
-        <p class="note"><b>Cashback recebido</b> = valor da compra × porcentagem. Se tiver teto e a conta passar dele, volta só o teto.</p>
+        <p class="note"><b>Cashback recebido</b> = valor da compra × porcentagem.</p>
         <p class="note"><b>Valor líquido pago</b> = valor da compra − cashback recebido. É o que a compra custa de verdade.</p>
-        <p class="note"><b>Porcentagem efetiva</b> = cashback recebido ÷ valor da compra. Com teto, ela fica menor que a porcentagem anunciada.</p>
+        <p class="note"><b>Porcentagem efetiva</b> = cashback recebido ÷ valor da compra.</p>
         <p class="note">No modo <b>Porcentagem</b>, a conta é simples: quanto é X% do valor, o valor com esse desconto e o valor com esse acréscimo.</p>
       </div></div>
     </div>
@@ -373,7 +368,6 @@ function setMode(mode){
   $("pctLabel").textContent=cb?"Cashback":"Porcentagem";
   $("pctHint").textContent=cb?"Porcentagem que volta":"Porcentagem do valor";
   $("pct").setAttribute("aria-label",cb?"Porcentagem de cashback":"Porcentagem");
-  $("capField").style.display=cb?"":"none";
   $("resMainLab").textContent=cb?"Cashback recebido":"Resultado";
   $("resSecondLab").textContent=cb?"Valor líquido pago":"Valor com desconto";
   $("resThirdLab").textContent=cb?"Porcentagem efetiva":"Valor com acréscimo";
@@ -413,7 +407,6 @@ function pctErrorMsg(){
 function calc(){
   var value=parseNum($("value").value);
   var pct=parseNum($("pct").value);
-  var cap=parseNum($("cap").value);
   var hasValue=isFinite(value)&&value>0;
   var err=pctErrorMsg();
   var hasPct=!err&&isFinite(pct)&&pct>=0&&pct<=100;
@@ -447,30 +440,18 @@ function calc(){
     return;
   }
   if(state.mode==="cashback"){
-    var raw=value*pct/100;
-    var hasCap=isFinite(cap)&&cap>0;
-    var cashback=hasCap?Math.min(raw,cap):raw;
-    var capped=hasCap&&raw>cap;
+    var cashback=value*pct/100;
     var net=value-cashback;
     var eff=value>0?cashback/value*100:0;
     setRes("resMain",brl(cashback),true);
     setRes("resSecond",brl(net),true);
     setRes("resThird",pctFmt(eff),true);
-    $("formula").textContent=capped
-      ?"Conta: "+brl(value)+" × "+pctFmt(pct)+" = "+brl(raw)+", limitado ao teto de "+brl(cap)+"."
-      :"Conta: "+brl(value)+" × "+pctFmt(pct)+" = "+brl(cashback)+" de volta.";
-    if(capped){
-      $("resMainSub").textContent="teto de "+brl(cap)+" atingido";
-      $("hint").textContent="Sem o teto voltaria "+brl(raw)+". Com o teto, volta "+brl(cashback)+" e a porcentagem efetiva cai para "+pctFmt(eff)+".";
-    }else if(hasCap){
-      $("hint").textContent="Abaixo do teto de "+brl(cap)+": volta a porcentagem cheia, "+pctFmt(pct)+".";
-    }else{
-      $("hint").textContent="Você paga "+brl(value)+" e recebe "+brl(cashback)+" de volta. No fim, a compra custa "+brl(net)+".";
-    }
+    $("formula").textContent="Conta: "+brl(value)+" × "+pctFmt(pct)+" = "+brl(cashback)+" de volta.";
+    $("hint").textContent="Você paga "+brl(value)+" e recebe "+brl(cashback)+" de volta. No fim, a compra custa "+brl(net)+".";
     state.last={
       title:"Cashback de "+brl(cashback),
-      detail:brl(value)+" · "+pctFmt(pct)+(hasCap?" · teto "+brl(cap):"")+" · líquido "+brl(net)+" · efetiva "+pctFmt(eff),
-      copy:"Compra de "+brl(value)+" com "+pctFmt(pct)+" de cashback"+(hasCap?" (teto de "+brl(cap)+")":"")+": recebo "+brl(cashback)+" de volta, pago líquido "+brl(net)+" ("+pctFmt(eff)+" efetivo)."
+      detail:brl(value)+" · "+pctFmt(pct)+" · líquido "+brl(net)+" · efetiva "+pctFmt(eff),
+      copy:"Compra de "+brl(value)+" com "+pctFmt(pct)+" de cashback: recebo "+brl(cashback)+" de volta, pago líquido "+brl(net)+" ("+pctFmt(eff)+" efetivo)."
     };
   }else{
     var part=value*pct/100;
@@ -490,7 +471,7 @@ function calc(){
   $("copyBtn").disabled=false;
   $("saveBtn").disabled=false;
 }
-["value","pct","cap"].forEach(function(id){
+["value","pct"].forEach(function(id){
   $(id).addEventListener("input",calc);
 });
 $("clearValue").addEventListener("click",function(){
