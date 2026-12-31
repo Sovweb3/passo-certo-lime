@@ -11,25 +11,53 @@ document.documentElement.setAttribute('data-theme','dark');}catch(e){}
 </script>
 <link rel="icon" href="data:,">
 <meta name="description" content="Passo Certo: simule o valor certo para digitar na maquininha a partir do saldo em dólar do cartão, com spread, IOF, cashback e taxa da maquininha.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8EFE9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>Passo Certo — Cartões e maquininhas</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* Modo claro Final Prism: aquarela #F8EFE9 no topo, rosa #E6A4AD à
+   esquerda, azul #7CB5C5 à direita/embaixo e #242338 no texto e na
+   barrinha ativa. Sem verde; superfícies claras translúcidas e texto
+   escuro o bastante para manter contraste sobre o degradê. */
 :root{
   color-scheme:light;
-  --bg:#fff; --bg-image:none;
-  --ink:#141414; --muted:#5f646d; --faint:#646a73;
-  --line:#eeeeef; --circle:#f5f5f6; --green:#007a3d; --green-soft:#e8f7ee;
-  --icon:#3c4046; --empty:#6e747e; --on-green:#fff;
-  --bar-bg:#f5f5f6; --bar-ring:transparent; --pill:#141414;
-  --bar-text:#3f444b; --bar-active:#fff; --bar-icon:#2ee06f;
-  --sheet-bg:#fff; --handle:#e3e5e8; --overlay:rgba(20,20,20,.38);
-  --chip-text:#3c4046; --chip-sel-bg:#141414; --chip-sel-text:#fff;
-  --btn-bg:#141414; --btn-text:#fff;
-  --danger-bg:#fdecec; --danger-text:#c62828;
-  --toast-bg:#141414; --toast-text:#fff;
+  --bg:#F8EFE9; --bg-image:none;
+  --ink:#242338; --muted:#3a3852; --faint:#3d3b57;
+  --line:rgba(36,35,56,.16); --circle:rgba(255,255,255,.52); --green:#234e63; --green-soft:rgba(124,181,197,.38);
+  --icon:#33324a; --empty:#54526e; --on-green:#fff;
+  --bar-bg:rgba(248,239,233,.62); --bar-ring:rgba(36,35,56,.12); --pill:#242338;
+  --bar-text:#3a3852; --bar-active:#F8EFE9; --bar-icon:#E6A4AD;
+  --sheet-bg:rgba(250,243,238,.93); --handle:rgba(36,35,56,.22); --overlay:rgba(36,35,56,.40);
+  --chip-text:#33324a; --chip-sel-bg:#242338; --chip-sel-text:#F8EFE9;
+  --btn-bg:#242338; --btn-text:#F8EFE9;
+  --danger-bg:rgba(230,164,173,.42); --danger-text:#8e2434;
+  --toast-bg:#242338; --toast-text:#F8EFE9;
 }
+:root[data-theme="light"] body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(75% 46% at -12% 30%,rgba(230,164,173,.78) 0%,rgba(230,164,173,0) 68%),
+    radial-gradient(78% 52% at 112% 60%,rgba(124,181,197,.82) 0%,rgba(124,181,197,0) 70%),
+    radial-gradient(65% 38% at 72% -6%,rgba(248,239,233,.95) 0%,rgba(248,239,233,0) 72%),
+    radial-gradient(115% 42% at 50% 122%,rgba(36,35,56,.30) 0%,rgba(36,35,56,0) 66%),
+    linear-gradient(168deg,#F8EFE9 0%,#f2d7d5 36%,#d3dee2 66%,#9fc3cf 100%);
+}
+:root[data-theme="light"] .circle,
+:root[data-theme="light"] .row .ic{box-shadow:inset 0 0 0 1px rgba(36,35,56,.07)}
+:root[data-theme="light"] .bar-wrap{background:linear-gradient(to top,rgba(248,239,233,.5),rgba(248,239,233,0))}
+:root[data-theme="light"] .bar{
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px var(--bar-ring),0 14px 34px rgba(36,35,56,.18);
+}
+:root[data-theme="light"] .sheet{
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 -18px 50px rgba(36,35,56,.25);
+  background-image:
+    radial-gradient(90% 40% at 0% 0%,rgba(230,164,173,.35),rgba(230,164,173,0) 70%),
+    radial-gradient(90% 45% at 100% 100%,rgba(124,181,197,.35),rgba(124,181,197,0) 70%);
+}
+:root[data-theme="light"] .btn.green{background:linear-gradient(115deg,#9c4459,#24586b);color:#fff}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#000;
@@ -228,7 +256,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F8EFE9"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
 <body>
 <main class="app">
   <header class="top">
