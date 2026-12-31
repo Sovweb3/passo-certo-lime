@@ -25,7 +25,6 @@
   --check-border:#cfcfcf;
   --icon-bg:#f3f3f3; --icon-fg:#222222;
   --icon-active-bg:#111111; --icon-active-fg:#ffffff;
-  --bar-bg:#f3f3f3; --bar-active:#111111; --bar-active-text:#ffffff; --bar-icon:#35d07f;
 }
 /* Escuro: preto suave com degradê verde profundo. */
 :root[data-theme="dark"]{
@@ -42,21 +41,18 @@
   --check-border:rgba(255,255,255,.35);
   --icon-bg:rgba(255,255,255,.08); --icon-fg:#f5f7f5;
   --icon-active-bg:#f5f7f5; --icon-active-fg:#111111;
-  --bar-bg:rgba(255,255,255,.09); --bar-active:#050505; --bar-active-text:#ffffff; --bar-icon:#35d07f;
 }
 html,body{margin:0;padding:0;background-color:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 body{background-image:var(--bg-image);background-repeat:no-repeat;transition:background-color .3s ease,color .3s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
 svg{pointer-events:none}
-.app{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 22px 0}
+.app{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(36px + env(safe-area-inset-top,0px)) 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 12px;white-space:nowrap}
 .brand{font-size:14px;white-space:nowrap;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
 .brand span{color:var(--green)}
-.screen{display:none;flex:1;padding-bottom:28px}
-.screen.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.acc{transition:none}.chev.down svg{transition:none}.bar::before{transition:none}body,.chip,.check,.bar button,.bar button svg{transition:none}}
+.screen{flex:1}
+@media (prefers-reduced-motion:reduce){.acc{transition:none}.chev.down svg{transition:none}body,.chip,.check{transition:none}}
 h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 12px}
 .modes{display:flex;gap:8px;margin-bottom:16px}
 .chip{background:var(--icon-bg);border-radius:999px;padding:12px 18px;min-height:44px;font-size:14px;font-weight:700;color:var(--icon-fg);transition:background-color .25s ease,color .25s ease}
@@ -96,13 +92,13 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .res-sub{font-size:13px;font-weight:600;color:var(--muted);text-align:right;margin-top:2px}
 .formula{font-size:13px;color:var(--muted);margin:8px 0 0;font-weight:600;line-height:1.5}
 .hint{font-size:13px;color:var(--muted);margin:4px 0 0;font-weight:500;line-height:1.5}
-.btn{display:block;width:100%;background:var(--btn-bg);color:var(--btn-text);border-radius:999px;padding:15px;font-size:15px;font-weight:700;margin-top:16px;min-height:52px;scroll-margin-bottom:140px}
+.btn{display:block;width:100%;background:var(--btn-bg);color:var(--btn-text);border-radius:999px;padding:15px;font-size:15px;font-weight:700;margin-top:16px;min-height:52px;scroll-margin-bottom:24px}
 .btn.green{background:var(--green);color:var(--on-green)}
 .btn.ghost{background:var(--icon-bg);color:var(--ink)}
 .btn.danger{background:var(--danger-bg);color:var(--danger-text)}
 .btn[disabled]{background:var(--icon-bg);color:var(--muted);cursor:default}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
-.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);scroll-margin-bottom:140px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);scroll-margin-bottom:24px}
 .row .ic{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;color:var(--icon-fg);flex:0 0 auto;transition:background-color .25s ease,color .25s ease}
 .row .ic svg{width:19px;height:19px}
 .row .lab{flex:1;min-width:0}
@@ -135,27 +131,19 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist b{font-size:15px}
 .hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
-.adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
+.sub .row .lab b{font-size:15px}
 .version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
-.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:10px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 28px);pointer-events:none}
-.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:430px;margin:0 auto;background:var(--bar-bg);border-radius:999px;padding:5px;pointer-events:auto}
-.bar::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bar-active);transition:transform .32s cubic-bezier(.65,0,.25,1)}
-.bar.ajustes::before{transform:translateX(100%)}
-.bar button{position:relative;z-index:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:transparent;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;transition:color .25s ease,background-color .25s ease}
-.bar button svg{width:22px;height:22px;transition:color .25s ease}
-.bar button.active{background:var(--bar-active);color:var(--bar-active-text)}
-.bar button.active svg{color:var(--bar-icon)}
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon-192.png" type="image/png">
 <body>
 <main class="app">
   <header class="top">
-    <div class="brand">Passo Certo <span id="brandTab">Cashback</span></div>
+    <div class="brand">Passo Certo <span>Cashback</span></div>
   </header>
 
-  <section class="screen on" id="screen-cashback" aria-labelledby="question">
+  <section class="screen" aria-labelledby="question">
     <h1 id="question">Quanto volta<br>para você?</h1>
 
     <div class="modes" role="group" aria-label="Modo de cálculo">
@@ -213,7 +201,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
       <button class="btn ghost" id="saveBtn" disabled>Salvar</button>
     </div>
 
-    <div style="margin-top:80px">
+    <div style="margin-top:12px">
       <button class="row" id="histToggle" aria-expanded="false" aria-controls="histAcc">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
         <span class="lab"><b>Histórico</b><small id="histCount">Nada salvo ainda</small></span>
@@ -226,10 +214,14 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
         </div></div>
       </div>
     </div>
-  </section>
 
-  <section class="screen" id="screen-ajustes" aria-labelledby="adjTitle">
-    <div class="adj-title" id="adjTitle">Ajustes</div>
+    <button class="row" id="adjToggle" aria-expanded="false" aria-controls="adjAcc">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg></span>
+      <span class="lab"><b>Ajustes</b><small>Aparência e como funciona</small></span>
+      <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc" id="adjAcc" hidden>
+      <div class="acc-inner"><div class="acc-body sub">
 
     <button class="row" id="themeToggle" aria-expanded="false" aria-controls="themeAcc">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></span>
@@ -256,21 +248,12 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
       </div></div>
     </div>
 
-    <div class="version">Passo Certo Cashback · v1.3</div>
+      </div></div>
+    </div>
+
+    <div class="version">Passo Certo Cashback · v1.4</div>
   </section>
 
-  <div class="bar-wrap">
-    <nav class="bar" id="bar" aria-label="Telas do app">
-      <button id="tabCashback" class="active" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-        Cashback
-      </button>
-      <button id="tabAjustes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>
-        Ajustes
-      </button>
-    </nav>
-  </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -345,24 +328,9 @@ function accordion(btnId,accId){
   });
 }
 accordion("histToggle","histAcc");
+accordion("adjToggle","adjAcc");
 accordion("themeToggle","themeAcc");
 accordion("howToggle","howAcc");
-
-/* ---------- barrinha ---------- */
-function showTab(tab){
-  var ajustes=tab==="ajustes";
-  $("screen-cashback").classList.toggle("on",!ajustes);
-  $("screen-ajustes").classList.toggle("on",ajustes);
-  $("bar").classList.toggle("ajustes",ajustes);
-  $("tabCashback").classList.toggle("active",!ajustes);
-  $("tabAjustes").classList.toggle("active",ajustes);
-  if(ajustes){$("tabCashback").removeAttribute("aria-current");$("tabAjustes").setAttribute("aria-current","page");}
-  else{$("tabAjustes").removeAttribute("aria-current");$("tabCashback").setAttribute("aria-current","page");}
-  $("brandTab").textContent=ajustes?"Ajustes":"Cashback";
-  window.scrollTo(0,0);
-}
-$("tabCashback").addEventListener("click",function(){showTab("cashback")});
-$("tabAjustes").addEventListener("click",function(){showTab("ajustes")});
 
 /* ---------- modo ---------- */
 function setMode(mode){
