@@ -16,12 +16,14 @@
 :root{
   color-scheme:light;
   --bg:#ffffff; --bg-image:none;
-  --ink:#171717; --muted:#737373; --faint:#8a8a8a;
-  --line:#e7e7e7; --green:#00994d; --green-soft:#e8f7ee;
-  --empty:#c9cdd2; --on-green:#ffffff;
+  --ink:#171717; --muted:#666666; --faint:#6b6b6b;
+  --line:#e7e7e7; --green:#007a3d; --green-soft:#e8f7ee;
+  --empty:#6e6e6e; --on-green:#ffffff;
   --danger-bg:#fdecec; --danger-text:#b42318;
   --toast-bg:#111111; --toast-text:#ffffff;
-  --check-border:#cfcfcf;
+  --check-border:#8a8a8a;
+  --disabled-green-bg:#5f7a68; --disabled-green-text:#ffffff;
+  --disabled-ghost-text:#666666;
   --icon-bg:#f3f3f3; --icon-fg:#222222;
   --icon-active-bg:#111111; --icon-active-fg:#ffffff;
 }
@@ -33,10 +35,12 @@
   --ink:#f5f7f5; --muted:#aeb8b0; --faint:#8d9990;
   --line:rgba(255,255,255,.13);
   --green:#35d07f; --green-soft:rgba(53,208,127,.16);
-  --empty:#5f6b62; --on-green:#04140a;
+  --empty:#8d9990; --on-green:#04140a;
   --danger-bg:rgba(255,80,80,.16); --danger-text:#ff9a92;
   --toast-bg:#f5f7f5; --toast-text:#111111;
-  --check-border:rgba(255,255,255,.35);
+  --check-border:rgba(255,255,255,.55);
+  --disabled-green-bg:#2e4a38; --disabled-green-text:#d7e2d9;
+  --disabled-ghost-text:#aeb8b0;
   --icon-bg:rgba(255,255,255,.08); --icon-fg:#f5f7f5;
   --icon-active-bg:#f5f7f5; --icon-active-fg:#111111;
 }
@@ -71,7 +75,7 @@ h1{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--green)}
 .swap-row{display:flex;align-items:center;gap:14px;padding:2px 0}
 .swap-row .swap-line{flex:1;border-top:1px solid var(--line)}
-.swap{width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--icon-active-bg);color:var(--icon-active-fg);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.swap{width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--icon-active-bg);color:var(--icon-active-fg);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .swap svg{width:19px;height:19px;transition:transform .3s ease}
 .swap:active svg{transform:rotate(180deg)}
 .rate-pill{display:flex;align-items:center;gap:4px;background:var(--icon-bg);border-radius:999px;padding:0 14px;min-height:44px}
@@ -93,7 +97,10 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
 .btn.green{background:var(--green);color:var(--on-green)}
 .btn.ghost{background:var(--icon-bg);color:var(--ink)}
 .btn.danger{background:var(--danger-bg);color:var(--danger-text)}
-.btn[disabled]{opacity:.4;cursor:default}
+/* Desativado sem opacity: cor própria com contraste AA, só mais apagada. */
+.btn[disabled]{cursor:default}
+.btn.green[disabled]{background:var(--disabled-green-bg);color:var(--disabled-green-text)}
+.btn.ghost[disabled]{color:var(--disabled-ghost-text)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line)}
 .row .ic{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;color:var(--icon-fg);flex:0 0 auto;transition:background-color .25s ease,color .25s ease}
@@ -162,7 +169,7 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
     <div class="swap-row">
       <span class="swap-line"></span>
       <button class="swap" id="swapBtn" aria-label="Trocar as moedas">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="m4 14 3 3 3-3"/><path d="M17 20V7"/><path d="m14 10 3-3 3 3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="m4 14 3 3 3-3"/><path d="M17 20V7"/><path d="m14 10 3-3 3 3"/></svg>
       </button>
       <span class="swap-line"></span>
     </div>
@@ -251,7 +258,7 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
       </div>
     </div>
 
-    <div class="version">Passo Certo Conversor · v1.4</div>
+    <div class="version">Passo Certo Conversor · v1.5</div>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
