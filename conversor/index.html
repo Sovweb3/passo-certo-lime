@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="description" content="Passo Certo Conversor: converta valores entre moedas com cotação automática, sem enrolação.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07130d">
+<title>Passo Certo Conversor</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* Mesmo visual do Passo Certo Ton aprovado: branco liso no claro,
+   quase sem blocos, linhas finas, círculos cinza sutis, verde só no principal. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg-image:none;
+  --ink:#171717; --muted:#737373; --faint:#8a8a8a;
+  --line:#e7e7e7; --green:#00994d; --green-soft:#e8f7ee;
+  --empty:#c9cdd2; --on-green:#ffffff;
+  --danger-bg:#fdecec; --danger-text:#b42318;
+  --toast-bg:#111111; --toast-text:#ffffff;
+  --check-border:#cfcfcf;
+  --icon-bg:#f3f3f3; --icon-fg:#222222;
+  --icon-active-bg:#111111; --icon-active-fg:#ffffff;
+  --bar-bg:#f3f3f3; --bar-active:#111111; --bar-active-text:#ffffff;
+}
+/* Escuro: preto suave com degradê verde profundo. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#050807;
+  --bg-image:linear-gradient(180deg,#0a2115 0%,#050807 42%,#03140b 100%);
+  --ink:#f5f7f5; --muted:#aeb8b0; --faint:#8d9990;
+  --line:rgba(255,255,255,.13);
+  --green:#35d07f; --green-soft:rgba(53,208,127,.16);
+  --empty:#5f6b62; --on-green:#04140a;
+  --danger-bg:rgba(255,80,80,.16); --danger-text:#ff9a92;
+  --toast-bg:#f5f7f5; --toast-text:#111111;
+  --check-border:rgba(255,255,255,.35);
+  --icon-bg:rgba(255,255,255,.08); --icon-fg:#f5f7f5;
+  --icon-active-bg:#f5f7f5; --icon-active-fg:#111111;
+  --bar-bg:rgba(255,255,255,.09); --bar-active:#050505; --bar-active-text:#ffffff;
+}
+html,body{margin:0;padding:0;background-color:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{background-image:var(--bg-image);background-repeat:no-repeat;transition:background-color .3s ease,color .3s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
+svg{pointer-events:none}
+.app{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 22px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 12px;white-space:nowrap}
+.brand{font-size:14px;white-space:nowrap;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.brand span{color:var(--green)}
+.screen{display:none;flex:1}
+.screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.acc{transition:none}.chev.down svg,.swap svg{transition:none}.bar::before{transition:none}body,.check,.bar button,.bar button svg{transition:none}}
+h1{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px}
+.amount{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.amount .cur{font-size:20px;font-weight:700;color:var(--muted);white-space:nowrap}
+.amount input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:40px;font-weight:800;letter-spacing:-.04em;color:var(--ink);background:transparent;padding:0;min-height:48px}
+.amount input::placeholder{color:var(--empty)}
+.field{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.field .ic{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;color:var(--icon-fg);flex:0 0 auto;font-size:15px;font-weight:800;transition:background-color .25s ease,color .25s ease}
+.field .lab{flex:1;min-width:0}
+.field .lab b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.field .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.field .pill{display:flex;align-items:center;gap:6px;background:var(--icon-bg);border-radius:999px;padding:0 16px;min-height:44px;font-size:15px;font-weight:800}
+.field .pill svg{width:14px;height:14px;color:var(--muted)}
+button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--green)}
+.swap-row{display:flex;align-items:center;gap:14px;padding:2px 0}
+.swap-row .swap-line{flex:1;border-top:1px solid var(--line)}
+.swap{width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--icon-active-bg);color:var(--icon-active-fg);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.swap svg{width:19px;height:19px;transition:transform .3s ease}
+.swap:active svg{transform:rotate(180deg)}
+.rate-pill{display:flex;align-items:center;gap:4px;background:var(--icon-bg);border-radius:999px;padding:0 14px;min-height:44px}
+.rate-pill:focus-within{background:var(--green-soft)}
+.rate-pill input{width:82px;border:0;outline:0;background:transparent;font:inherit;font-size:16px;font-weight:700;text-align:right;padding:10px 0;color:var(--ink);min-height:44px}
+.rate-pill input::placeholder{color:var(--empty)}
+.rate-pill .unit{font-size:13px;font-weight:600;color:var(--muted)}
+.rate-src{font-size:12px;color:var(--faint);font-weight:500;margin:7px 0 0}
+.result{padding:13px 0 2px}
+.res-line{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.res-line + .res-line{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.res-lab{font-size:13px;font-weight:600;color:var(--muted)}
+.res-val{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:4px;color:var(--empty);text-align:right;overflow-wrap:anywhere}
+.res-val.filled{color:var(--ink)}
+.res-val.green.filled{color:var(--green)}
+.res-sub{font-size:13px;font-weight:600;color:var(--muted);text-align:right;margin-top:2px}
+.hint{font-size:13px;color:var(--muted);margin:9px 0 0;font-weight:500;line-height:1.5}
+.btn{display:block;width:100%;border-radius:999px;padding:13px;font-size:15px;font-weight:700;margin-top:12px;min-height:50px}
+.btn.green{background:var(--green);color:var(--on-green)}
+.btn.ghost{background:var(--icon-bg);color:var(--ink)}
+.btn.danger{background:var(--danger-bg);color:var(--danger-text)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line)}
+.row .ic{width:44px;height:44px;border-radius:50%;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;color:var(--icon-fg);flex:0 0 auto;transition:background-color .25s ease,color .25s ease}
+.row .ic svg{width:19px;height:19px}
+.row .lab{flex:1;min-width:0}
+.row .lab b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.row .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.row .val{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chev{width:24px;height:24px;color:var(--muted);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.chev svg{width:16px;height:16px}
+.chev.down svg{transition:transform .25s ease}
+[aria-expanded="true"]>.chev.down svg{transform:rotate(180deg)}
+[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--green)}
+.acc{display:grid;grid-template-rows:minmax(0,0fr);transition:grid-template-rows .38s cubic-bezier(.65,0,.25,1)}
+.acc.open{grid-template-rows:minmax(0,1fr)}
+.acc[hidden]{display:none}
+.acc-inner{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s linear .38s}
+.acc.open .acc-inner{visibility:visible;transition-delay:0s}
+.acc-body{padding:2px 0 12px}
+.pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.pick:last-of-type{border-bottom:0}
+.pick .code{width:52px;flex:0 0 auto;font-size:14px;font-weight:800}
+.pick .lab{flex:1;min-width:0}
+.pick .lab b{display:block;font-size:16px;font-weight:700}
+.pick .lab small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.check{width:27px;height:27px;border-radius:50%;background:transparent;border:1.5px solid var(--check-border);color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.check svg{width:14px;height:14px}
+.pick.sel .check{background:var(--green);border-color:var(--green);color:#ffffff}
+.note{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55;margin:10px 0}
+.note b{color:var(--ink)}
+.hist{padding:13px 0;border-bottom:1px solid var(--line)}
+.hist:last-of-type{border-bottom:0}
+.hist b{font-size:15px}
+.hist small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px;line-height:1.5}
+.empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
+.adj-title{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
+.version{text-align:center;font-size:12px;color:var(--faint);font-weight:600;padding:22px 0 6px}
+.bar-wrap{position:sticky;bottom:0;margin:0 -22px;padding:18px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
+.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:430px;margin:0 auto;background:var(--bar-bg);border-radius:999px;padding:5px}
+.bar::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bar-active);transition:transform .32s cubic-bezier(.65,0,.25,1)}
+.bar.ajustes::before{transform:translateX(100%)}
+.bar button{position:relative;z-index:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:transparent;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;transition:color .25s ease}
+.bar button svg{width:22px;height:22px;transition:color .25s ease}
+.bar button.active{color:var(--bar-active-text)}
+.bar button.active svg{color:var(--green)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);background:var(--toast-bg);color:var(--toast-text);font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon-192.png" type="image/png">
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">Passo Certo <span id="brandTab">Conversor</span></div>
+  </header>
+
+  <section class="screen on" id="screen-conversor" aria-labelledby="question">
+    <h1 id="question">Quanto vale em<br>outra moeda?</h1>
+
+    <div class="amount">
+      <span class="cur" id="amountCur">US$</span>
+      <input id="value" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor para converter">
+    </div>
+
+    <button class="field" id="fromToggle" aria-expanded="false" aria-controls="fromAcc">
+      <span class="ic" id="fromSym">US$</span>
+      <span class="lab"><b>De</b><small id="fromName">Dólar americano</small></span>
+      <span class="pill"><span id="fromCode">USD</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc" id="fromAcc" hidden>
+      <div class="acc-inner"><div class="acc-body" id="fromList" role="radiogroup" aria-label="Moeda de origem"></div></div>
+    </div>
+
+    <div class="swap-row">
+      <span class="swap-line"></span>
+      <button class="swap" id="swapBtn" aria-label="Trocar as moedas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="m4 14 3 3 3-3"/><path d="M17 20V7"/><path d="m14 10 3-3 3 3"/></svg>
+      </button>
+      <span class="swap-line"></span>
+    </div>
+
+    <button class="field" id="toToggle" aria-expanded="false" aria-controls="toAcc">
+      <span class="ic" id="toSym">R$</span>
+      <span class="lab"><b>Para</b><small id="toName">Real brasileiro</small></span>
+      <span class="pill"><span id="toCode">BRL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc" id="toAcc" hidden>
+      <div class="acc-inner"><div class="acc-body" id="toList" role="radiogroup" aria-label="Moeda de destino"></div></div>
+    </div>
+
+    <div class="field">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px"><path d="M4 7h13"/><path d="m14 4 3 3-3 3"/><path d="M20 17H7"/><path d="m10 14-3 3 3 3"/></svg></span>
+      <span class="lab"><b>Cotação</b><small id="rateHint">1 USD vale quantos BRL?</small></span>
+      <span class="rate-pill"><input id="rate" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Cotação: quanto vale 1 da moeda de origem na moeda de destino"><span class="unit" id="rateUnit">BRL</span></span>
+    </div>
+    <p class="rate-src" id="rateSrc" role="status">Buscando cotação automática…</p>
+
+    <div class="result" aria-live="polite">
+      <div class="res-line">
+        <div><div class="res-lab" id="resLab">Você recebe</div></div>
+        <div>
+          <div class="res-val green" id="resMain">R$ 0,00</div>
+          <div class="res-sub" id="resSub"></div>
+        </div>
+      </div>
+      <div class="res-line">
+        <div><div class="res-lab">Na volta</div></div>
+        <div class="res-val" id="resInverse" style="font-size:22px">—</div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Digite o valor e a cotação do dia. A conta sai na hora.</p>
+
+    <div class="btn-row">
+      <button class="btn green" id="copyBtn" disabled>Copiar resultado</button>
+      <button class="btn ghost" id="saveBtn" disabled>Guardar</button>
+    </div>
+
+    <div style="margin-top:22px">
+      <button class="row" id="histToggle" aria-expanded="false" aria-controls="histAcc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="lab"><b>Histórico</b><small id="histCount">Nada guardado ainda</small></span>
+        <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="acc" id="histAcc" hidden>
+        <div class="acc-inner"><div class="acc-body">
+          <div id="histList"><div class="empty">Nenhuma conversão guardada.</div></div>
+          <button class="btn danger" id="clearHist" hidden>Limpar histórico</button>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-ajustes" aria-labelledby="adjTitle">
+    <div class="adj-title" id="adjTitle">Ajustes</div>
+
+    <button class="row" id="themeToggle" aria-expanded="false" aria-controls="themeAcc">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="lab"><b>Aparência</b><small>Claro, escuro ou do aparelho</small></span>
+      <span class="val" id="themeVal">Claro</span>
+      <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc" id="themeAcc" hidden>
+      <div class="acc-inner"><div class="acc-body" id="themeList" role="radiogroup" aria-label="Aparência"></div></div>
+    </div>
+
+    <button class="row" id="howToggle" aria-expanded="false" aria-controls="howAcc">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
+      <span class="lab"><b>Como funciona</b><small>A conta, sem enrolação</small></span>
+      <span class="chev down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc" id="howAcc" hidden>
+      <div class="acc-inner"><div class="acc-body">
+        <p class="note"><b>Resultado</b> = valor × cotação. A cotação é quanto vale <b>1</b> da moeda de origem na moeda de destino. Exemplo: 1 USD = 5,40 BRL, então US$ 100 viram R$ 540,00.</p>
+        <p class="note"><b>Na volta</b> mostra o caminho contrário: quanto vale 1 da moeda de destino na de origem (1 ÷ cotação).</p>
+        <p class="note">A cotação entra <b>automática</b> ao abrir e ao trocar de moeda, de fontes gratuitas (currency-api, ExchangeRate-API e Frankfurter). É cotação de mercado, sem as taxas do seu banco ou cartão.</p>
+        <p class="note">Quer usar a cotação do seu banco, cartão ou corretora? É só <b>editar o campo</b>: a sua cotação manual vale até você trocar de moeda. Sem internet, o app usa a última cotação salva.</p>
+      </div></div>
+    </div>
+
+    <div class="version">Passo Certo Conversor · v1.1</div>
+  </section>
+
+  <div class="bar-wrap">
+    <nav class="bar" id="bar" aria-label="Telas do app">
+      <button id="tabConversor" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m14 4 3 3-3 3"/><path d="M20 17H7"/><path d="m10 14-3 3 3 3"/></svg>
+        Conversor
+      </button>
+      <button id="tabAjustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>
+        Ajustes
+      </button>
+    </nav>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+var CURRENCIES=[
+  {code:"BRL",name:"Real brasileiro",sym:"R$"},
+  {code:"USD",name:"Dólar americano",sym:"US$"},
+  {code:"EUR",name:"Euro",sym:"€"},
+  {code:"GBP",name:"Libra esterlina",sym:"£"},
+  {code:"USDT",name:"Tether (dólar cripto)",sym:"USDT"},
+  {code:"JPY",name:"Iene japonês",sym:"¥"},
+  {code:"CHF",name:"Franco suíço",sym:"CHF"},
+  {code:"CAD",name:"Dólar canadense",sym:"C$"},
+  {code:"AUD",name:"Dólar australiano",sym:"A$"},
+  {code:"ARS",name:"Peso argentino",sym:"$"},
+  {code:"CNY",name:"Yuan chinês",sym:"¥"}
+];
+var state={from:"USD",to:"BRL",theme:"claro",hist:[],last:null,manual:false,reqId:0};
+
+function cur(code){
+  for(var i=0;i<CURRENCIES.length;i++)if(CURRENCIES[i].code===code)return CURRENCIES[i];
+  return CURRENCIES[0];
+}
+
+/* ---------- formatação ---------- */
+function parseNum(s){
+  if(!s)return NaN;
+  s=String(s).trim().replace(/\s/g,"");
+  if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");
+  var n=parseFloat(s);
+  return isFinite(n)?n:NaN;
+}
+function fmtMoney(n,code){
+  if(code==="USDT"){
+    return "USDT "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  try{
+    return n.toLocaleString("pt-BR",{style:"currency",currency:code});
+  }catch(e){
+    return code+" "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+}
+function fmtRate(n){
+  var dec=n>=100?2:n>=1?4:6;
+  return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:dec});
+}
+function rateInputText(n){
+  var s=n.toFixed(6).replace(/0+$/,"").replace(/\.$/,"");
+  return s.replace(".",",");
+}
+
+/* ---------- tema ---------- */
+var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+function applyTheme(){
+  var dark=state.theme==="escuro"||(state.theme==="sistema"&&mq&&mq.matches);
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  $("themeVal").textContent=state.theme==="claro"?"Claro":state.theme==="escuro"?"Escuro":"Sistema";
+  var picks=document.querySelectorAll("#themeList .pick");
+  for(var i=0;i<picks.length;i++){
+    var sel=picks[i].getAttribute("data-theme-opt")===state.theme;
+    picks[i].classList.toggle("sel",sel);
+    picks[i].setAttribute("aria-checked",sel?"true":"false");
+  }
+}
+if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(state.theme==="sistema")applyTheme()});
+
+var THEMES=[
+  {id:"claro",name:"Claro",sub:"Branco liso, sempre"},
+  {id:"escuro",name:"Escuro",sub:"Preto suave com degradê verde"},
+  {id:"sistema",name:"Sistema",sub:"Segue o aparelho"}
+];
+$("themeList").innerHTML=THEMES.map(function(t){
+  return '<button class="pick" role="radio" aria-checked="false" data-theme-opt="'+t.id+'">'+
+    '<span class="lab"><b>'+t.name+'</b><small>'+t.sub+'</small></span>'+
+    '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span></button>';
+}).join("");
+$("themeList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-theme-opt]");
+  if(!b)return;
+  state.theme=b.getAttribute("data-theme-opt");
+  applyTheme();
+});
+
+/* ---------- sanfona (uma por vez nas moedas) ---------- */
+function setAcc(btn,acc,open){
+  if(open){
+    acc.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){acc.classList.add("open")})});
+    btn.setAttribute("aria-expanded","true");
+  }else{
+    acc.classList.remove("open");
+    btn.setAttribute("aria-expanded","false");
+    setTimeout(function(){if(!acc.classList.contains("open"))acc.hidden=true},400);
+  }
+}
+function accordion(btnId,accId,group){
+  var btn=$(btnId),acc=$(accId);
+  btn.addEventListener("click",function(){
+    var open=acc.classList.contains("open");
+    if(group){
+      group.forEach(function(g){
+        if(g[0]!==btnId&&$(g[1]).classList.contains("open"))setAcc($(g[0]),$(g[1]),false);
+      });
+    }
+    setAcc(btn,acc,!open);
+  });
+}
+var coinGroup=[["fromToggle","fromAcc"],["toToggle","toAcc"]];
+accordion("fromToggle","fromAcc",coinGroup);
+accordion("toToggle","toAcc",coinGroup);
+accordion("histToggle","histAcc");
+accordion("themeToggle","themeAcc");
+accordion("howToggle","howAcc");
+
+/* ---------- barrinha ---------- */
+function showTab(tab){
+  var ajustes=tab==="ajustes";
+  $("screen-conversor").classList.toggle("on",!ajustes);
+  $("screen-ajustes").classList.toggle("on",ajustes);
+  $("bar").classList.toggle("ajustes",ajustes);
+  $("tabConversor").classList.toggle("active",!ajustes);
+  $("tabAjustes").classList.toggle("active",ajustes);
+  if(ajustes){$("tabConversor").removeAttribute("aria-current");$("tabAjustes").setAttribute("aria-current","page");}
+  else{$("tabAjustes").removeAttribute("aria-current");$("tabConversor").setAttribute("aria-current","page");}
+  $("brandTab").textContent=ajustes?"Ajustes":"Conversor";
+  window.scrollTo(0,0);
+}
+$("tabConversor").addEventListener("click",function(){showTab("conversor")});
+$("tabAjustes").addEventListener("click",function(){showTab("ajustes")});
+
+/* ---------- listas de moedas ---------- */
+function coinListHTML(side){
+  return CURRENCIES.map(function(c){
+    return '<button class="pick" role="radio" aria-checked="false" data-side="'+side+'" data-code="'+c.code+'">'+
+      '<span class="code">'+c.code+'</span>'+
+      '<span class="lab"><b>'+c.name+'</b><small>'+c.sym+'</small></span>'+
+      '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span></button>';
+  }).join("");
+}
+$("fromList").innerHTML=coinListHTML("from");
+$("toList").innerHTML=coinListHTML("to");
+function markCoins(){
+  ["from","to"].forEach(function(side){
+    var picks=document.querySelectorAll("#"+side+"List .pick");
+    for(var i=0;i<picks.length;i++){
+      var sel=picks[i].getAttribute("data-code")===state[side];
+      picks[i].classList.toggle("sel",sel);
+      picks[i].setAttribute("aria-checked",sel?"true":"false");
+    }
+  });
+}
+function pickCoin(side,code){
+  var other=side==="from"?"to":"from";
+  if(state[other]===code)state[other]=state[side];
+  state[side]=code;
+  syncPair();
+}
+["fromList","toList"].forEach(function(id){
+  $(id).addEventListener("click",function(e){
+    var b=e.target.closest("[data-code]");
+    if(!b)return;
+    pickCoin(b.getAttribute("data-side"),b.getAttribute("data-code"));
+    var side=b.getAttribute("data-side");
+    setAcc($(side+"Toggle"),$(side+"Acc"),false);
+  });
+});
+
+/* ---------- trocar ---------- */
+$("swapBtn").addEventListener("click",function(){
+  var f=state.from;state.from=state.to;state.to=f;
+  var rate=parseNum($("rate").value);
+  if(isFinite(rate)&&rate>0)$("rate").value=rateInputText(1/rate);
+  syncPair(true);
+});
+
+/* ---------- sincronizar tela com o par ---------- */
+function syncPair(keepRate){
+  var f=cur(state.from),t=cur(state.to);
+  $("amountCur").textContent=f.sym;
+  $("fromSym").textContent=f.sym;
+  $("fromName").textContent=f.name;
+  $("fromCode").textContent=f.code;
+  $("toSym").textContent=t.sym;
+  $("toName").textContent=t.name;
+  $("toCode").textContent=t.code;
+  $("rateHint").textContent="1 "+f.code+" vale quantos "+t.code+"?";
+  $("rateUnit").textContent=t.code;
+  $("value").setAttribute("aria-label","Valor em "+f.name+" para converter");
+  markCoins();
+  fetchRate(keepRate);
+  calc();
+}
+
+/* ---------- cotação automática ---------- */
+var CACHE_KEY="passo-certo-conversor-cotacoes-v1";
+function readCache(){
+  try{return JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(e){return{}}
+}
+function saveCache(pair,rate,source){
+  try{
+    var c=readCache();
+    c[pair]={rate:rate,source:source,at:Date.now()};
+    localStorage.setItem(CACHE_KEY,JSON.stringify(c));
+  }catch(e){}
+}
+function fmtWhen(ts){
+  var d=new Date(ts),now=new Date();
+  var hh=String(d.getHours()).padStart(2,"0"),mm=String(d.getMinutes()).padStart(2,"0");
+  if(d.toDateString()===now.toDateString())return hh+":"+mm;
+  return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+" "+hh+":"+mm;
+}
+function rateSources(from,to){
+  var f=from.toLowerCase(),t=to.toLowerCase();
+  /* USDT só existe na currency-api; nas outras, o dólar entra como referência. */
+  var pf=from==="USDT"?"USD":from,pt=to==="USDT"?"USD":to;
+  var list=[
+    {name:"currency-api",
+     url:"https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/"+f+".json",
+     pick:function(d){return d&&d[f]&&d[f][t]}},
+    {name:"ExchangeRate-API",
+     url:"https://open.er-api.com/v6/latest/"+pf,
+     pick:function(d){return d&&d.rates&&d.rates[pt]}}
+  ];
+  if(pf!==pt)list.push(
+    {name:"Frankfurter",
+     url:"https://api.frankfurter.dev/v1/latest?from="+pf+"&to="+pt,
+     pick:function(d){return d&&d.rates&&d.rates[pt]}}
+  );
+  return list;
+}
+function fetchJSON(url){
+  var opts={};
+  var timer=null;
+  if(window.AbortController){
+    var ctl=new AbortController();
+    opts.signal=ctl.signal;
+    timer=setTimeout(function(){ctl.abort()},6000);
+  }
+  return fetch(url,opts).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  },function(e){
+    if(timer)clearTimeout(timer);
+    throw e;
+  });
+}
+function fetchRate(keepRate){
+  state.manual=false;
+  var reqId=++state.reqId;
+  var from=state.from,to=state.to,pair=from+"-"+to;
+  var cached=readCache()[pair];
+  if(cached&&isFinite(cached.rate)&&cached.rate>0){
+    $("rate").value=rateInputText(cached.rate);
+    $("rateSrc").textContent="Automática · "+cached.source+" · "+fmtWhen(cached.at);
+  }else if(!keepRate){
+    $("rate").value="";
+    $("rateSrc").textContent="Buscando cotação automática…";
+  }else{
+    $("rateSrc").textContent="Buscando cotação automática…";
+  }
+  if(!window.fetch){rateFailed(reqId,cached);return}
+  var jobs=rateSources(from,to).map(function(s){
+    return fetchJSON(s.url).then(function(d){
+      var rate=parseFloat(s.pick(d));
+      if(!isFinite(rate)||rate<=0)throw new Error("sem cotação");
+      return {rate:rate,source:s.name};
+    }).then(function(v){return v},function(){return null});
+  });
+  Promise.all(jobs).then(function(results){
+    var hit=null;
+    for(var i=0;i<results.length;i++)if(results[i]){hit=results[i];break}
+    if(!hit){rateFailed(reqId,cached);return}
+    saveCache(pair,hit.rate,hit.source);
+    if(reqId!==state.reqId||state.manual)return;
+    $("rate").value=rateInputText(hit.rate);
+    $("rateSrc").textContent="Automática · "+hit.source+" · "+fmtWhen(Date.now());
+    calc();
+  });
+}
+function rateFailed(reqId,cached){
+  if(reqId!==state.reqId||state.manual)return;
+  var rate=parseNum($("rate").value);
+  if(isFinite(rate)&&rate>0){
+    $("rateSrc").textContent=cached
+      ?"Sem internet · usando a última cotação salva · "+fmtWhen(cached.at)
+      :"Sem internet · usando a cotação que estava na tela";
+  }else{
+    $("rateSrc").textContent="Sem internet. Digite a cotação manual.";
+  }
+  calc();
+}
+
+/* ---------- cálculo ---------- */
+function calc(){
+  var value=parseNum($("value").value);
+  var rate=parseNum($("rate").value);
+  var hasValue=isFinite(value)&&value>0;
+  var hasRate=isFinite(rate)&&rate>0;
+  state.last=null;
+  $("resSub").textContent="";
+  if(!hasValue||!hasRate){
+    $("resMain").textContent=fmtMoney(0,state.to);
+    $("resMain").classList.remove("filled");
+    $("resInverse").textContent="—";
+    $("resInverse").classList.remove("filled");
+    $("hint").textContent=!hasValue
+      ?(hasRate?"Digite o valor. A cotação já está aí, a conta sai na hora."
+               :"Digite o valor. A cotação entra sozinha.")
+      :"Agora digite a cotação: 1 "+state.from+" vale quantos "+state.to+"?";
+    $("copyBtn").disabled=true;
+    $("saveBtn").disabled=true;
+    return;
+  }
+  var result=value*rate;
+  var inverse=1/rate;
+  $("resMain").textContent=fmtMoney(result,state.to);
+  $("resMain").classList.add("filled");
+  $("resSub").textContent="1 "+state.from+" = "+fmtRate(rate)+" "+state.to;
+  $("resInverse").textContent="1 "+state.to+" = "+fmtRate(inverse)+" "+state.from;
+  $("resInverse").classList.add("filled");
+  $("hint").textContent=fmtMoney(value,state.from)+" a "+fmtRate(rate)+" vira "+fmtMoney(result,state.to)+".";
+  state.last={
+    title:fmtMoney(value,state.from)+" → "+fmtMoney(result,state.to),
+    detail:"Cotação 1 "+state.from+" = "+fmtRate(rate)+" "+state.to+(state.manual?" · manual":" · automática"),
+    copy:fmtMoney(value,state.from)+" a "+fmtRate(rate)+" ("+state.from+"/"+state.to+") = "+fmtMoney(result,state.to)+"."
+  };
+  $("copyBtn").disabled=false;
+  $("saveBtn").disabled=false;
+}
+$("value").addEventListener("input",calc);
+$("rate").addEventListener("input",function(){
+  /* Cotação digitada tem prioridade até trocar de moeda. */
+  state.manual=true;
+  $("rateSrc").textContent="Cotação manual · vale até trocar de moeda";
+  calc();
+});
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");
+  t.textContent=msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("on")},2200);
+}
+
+/* ---------- copiar ---------- */
+$("copyBtn").addEventListener("click",function(){
+  if(!state.last)return;
+  var text=state.last.copy;
+  function done(){toast("Resultado copiado")}
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("Não deu para copiar")}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+});
+
+/* ---------- histórico (na sessão) ---------- */
+function renderHist(){
+  var list=$("histList");
+  $("histCount").textContent=state.hist.length
+    ?state.hist.length+(state.hist.length===1?" conversão guardada":" conversões guardadas")
+    :"Nada guardado ainda";
+  $("clearHist").hidden=!state.hist.length;
+  if(!state.hist.length){
+    list.innerHTML='<div class="empty">Nenhuma conversão guardada.</div>';
+    return;
+  }
+  list.innerHTML=state.hist.map(function(h){
+    return '<div class="hist"><b>'+h.title+'</b><small>'+h.detail+'</small></div>';
+  }).join("");
+}
+$("saveBtn").addEventListener("click",function(){
+  if(!state.last)return;
+  state.hist.unshift({title:state.last.title,detail:state.last.detail});
+  if(state.hist.length>30)state.hist.length=30;
+  renderHist();
+  toast("Guardado no histórico");
+});
+$("clearHist").addEventListener("click",function(){
+  state.hist=[];
+  renderHist();
+  toast("Histórico limpo");
+});
+
+/* ---------- início: valor vazio, cotação automática ---------- */
+applyTheme();
+syncPair();
+renderHist();
+})();
+</script>
+</body>
+</html>
