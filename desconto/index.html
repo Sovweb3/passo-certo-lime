@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Passo Certo Desconto</title>
 <meta name="description" content="Calculadora de desconto e porcentagem em reais.">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../icon-192-v2.png" type="image/png">
+<link rel="icon" href="icon-192.png" type="image/png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#111}
-main{max-width:520px;margin:0 auto;padding:28px 22px 120px}
+main{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 22px 120px}
+@media (display-mode:fullscreen),(display-mode:standalone){main{padding-top:calc(52px + env(safe-area-inset-top,0px))}}
 .brand{font-size:17px}.brand b{color:#007a3d}
 h1{font-size:40px;line-height:1.08;margin:22px 0}
 .modes{display:flex;gap:10px}.modes button{border:0;border-radius:999px;padding:16px 22px;font-size:17px;background:#f3f3f3;color:#111;cursor:pointer}
@@ -89,5 +90,5 @@ document.getElementById('limpar').onclick=function(){document.getElementById('va
 document.getElementById('copiar').onclick=function(){var t=document.getElementById('r1nome').textContent+': '+document.getElementById('r1').textContent+' | '+document.getElementById('r2nome').textContent+': '+document.getElementById('r2').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copiado';var b=this;setTimeout(function(){b.textContent='Copiar resultado'},1500)};
 calc();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body>
 </html>
