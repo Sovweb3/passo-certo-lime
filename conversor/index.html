@@ -252,7 +252,7 @@ button.field[aria-expanded="true"] .ic{background:var(--green-soft);color:var(--
       </div></div>
     </div>
 
-    <div class="version">Passo Certo Conversor · v1.1</div>
+    <div class="version">Passo Certo Conversor · v1.2</div>
   </section>
 
   <div class="bar-wrap">
@@ -277,16 +277,12 @@ var $=function(id){return document.getElementById(id)};
 
 var CURRENCIES=[
   {code:"BRL",name:"Real brasileiro",sym:"R$"},
-  {code:"USD",name:"Dólar americano",sym:"US$"},
   {code:"EUR",name:"Euro",sym:"€"},
-  {code:"GBP",name:"Libra esterlina",sym:"£"},
-  {code:"USDT",name:"Tether (dólar cripto)",sym:"USDT"},
-  {code:"JPY",name:"Iene japonês",sym:"¥"},
-  {code:"CHF",name:"Franco suíço",sym:"CHF"},
-  {code:"CAD",name:"Dólar canadense",sym:"C$"},
-  {code:"AUD",name:"Dólar australiano",sym:"A$"},
   {code:"ARS",name:"Peso argentino",sym:"$"},
-  {code:"CNY",name:"Yuan chinês",sym:"¥"}
+  {code:"USD",name:"Dólar americano",sym:"US$"},
+  {code:"GBP",name:"Libra esterlina",sym:"£"},
+  {code:"MXN",name:"Peso mexicano",sym:"MX$"},
+  {code:"COP",name:"Peso colombiano",sym:"COL$"}
 ];
 var state={from:"USD",to:"BRL",theme:"claro",hist:[],last:null,manual:false,reqId:0};
 
@@ -304,9 +300,6 @@ function parseNum(s){
   return isFinite(n)?n:NaN;
 }
 function fmtMoney(n,code){
-  if(code==="USDT"){
-    return "USDT "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-  }
   try{
     return n.toLocaleString("pt-BR",{style:"currency",currency:code});
   }catch(e){
@@ -484,8 +477,7 @@ function fmtWhen(ts){
 }
 function rateSources(from,to){
   var f=from.toLowerCase(),t=to.toLowerCase();
-  /* USDT só existe na currency-api; nas outras, o dólar entra como referência. */
-  var pf=from==="USDT"?"USD":from,pt=to==="USDT"?"USD":to;
+  var pf=from,pt=to;
   var list=[
     {name:"currency-api",
      url:"https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/"+f+".json",
