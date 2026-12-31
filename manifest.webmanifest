@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Passo Certo",
+  "short_name": "Passo Certo",
+  "description": "Calculadora de câmbio, taxas de cartão e maquininha.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0d3a20",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
