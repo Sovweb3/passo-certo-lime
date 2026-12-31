@@ -10,7 +10,7 @@ if(t==='escuro'||(t!=='claro'&&window.matchMedia&&window.matchMedia('(prefers-co
 document.documentElement.setAttribute('data-theme','dark');
 }catch(e){}
 </script>
-<link rel="icon" href="icon-192-v2.png" type="image/png"><link rel="apple-touch-icon" href="icon-192-v2.png">
+<link rel="icon" href="data:,">
 <meta name="description" content="Passo Certo: simule o valor certo para digitar na maquininha a partir do saldo em dólar do cartão, com spread, IOF, cashback e taxa da maquininha.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07130d">
@@ -192,7 +192,7 @@ h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:
 .hist small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:3px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:26px 0}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">
 <body>
 <main class="app">
   <header class="top">
@@ -978,5 +978,5 @@ applyTheme();
 renderAdjSubs();
 calc();
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script></body>
+</body>
 </html>
